@@ -1,0 +1,334 @@
+Genetik Değişkenlerin Cluster'larla İlişkisi - İstatistiksel Analiz
+=========================================================
+
+
+İSTATİSTİKSEL ANALİZ SONUÇLARI
+==============================
+
+who_tumor_grade Analizi:
+------------------------
+Chi-square değeri: 2.8364
+Serbestlik derecesi: 3
+p-değeri: 0.4175
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+tumor_location Analizi:
+-----------------------
+Chi-square değeri: 13.9596
+Serbestlik derecesi: 12
+p-değeri: 0.3033
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+clinical_mgmt_methyl_status Analizi:
+------------------------------------
+Chi-square değeri: 0.4476
+Serbestlik derecesi: 3
+p-değeri: 0.9303
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+mgmt_methyl_stp27_prediction Analizi:
+-------------------------------------
+Chi-square değeri: 1.6983
+Serbestlik derecesi: 3
+p-değeri: 0.6373
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+is_gcimp Analizi:
+-----------------
+Chi-square değeri: 4.1146
+Serbestlik derecesi: 3
+p-değeri: 0.2494
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+chr10_del Analizi:
+------------------
+Chi-square değeri: 12.4357
+Serbestlik derecesi: 3
+p-değeri: 0.0060
+Yorum: İstatistiksel olarak anlamlı ilişki bulundu (p < 0.05)
+
+
+chr7_amp Analizi:
+-----------------
+Chi-square değeri: 4.5614
+Serbestlik derecesi: 3
+p-değeri: 0.2069
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+codel_1p_19q Analizi:
+---------------------
+Chi-square değeri: 0.0000
+Serbestlik derecesi: 0
+p-değeri: 1.0000
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+CDKN2A Analizi:
+---------------
+Chi-square değeri: 3.1304
+Serbestlik derecesi: 2
+p-değeri: 0.2090
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+EGFR Analizi:
+-------------
+Chi-square değeri: 9.4090
+Serbestlik derecesi: 12
+p-değeri: 0.6677
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+NF1 Analizi:
+------------
+Chi-square değeri: 4.2000
+Serbestlik derecesi: 6
+p-değeri: 0.6496
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+PDGFRA Analizi:
+---------------
+Chi-square değeri: 0.0000
+Serbestlik derecesi: 0
+p-değeri: 1.0000
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+PIK3CA Analizi:
+---------------
+Chi-square değeri: 6.0000
+Serbestlik derecesi: 2
+p-değeri: 0.0498
+Yorum: İstatistiksel olarak anlamlı ilişki bulundu (p < 0.05)
+
+
+PIK3R1 Analizi:
+---------------
+Chi-square değeri: 5.1250
+Serbestlik derecesi: 6
+p-değeri: 0.5279
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+PTEN Analizi:
+-------------
+Chi-square değeri: 21.5826
+Serbestlik derecesi: 18
+p-değeri: 0.2510
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+RB1 Analizi:
+------------
+Chi-square değeri: 4.0000
+Serbestlik derecesi: 3
+p-değeri: 0.2615
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+TP53 Analizi:
+-------------
+Chi-square değeri: 18.2716
+Serbestlik derecesi: 9
+p-değeri: 0.0322
+Yorum: İstatistiksel olarak anlamlı ilişki bulundu (p < 0.05)
+
+
+TERTp_mut Analizi:
+------------------
+Chi-square değeri: 0.0000
+Serbestlik derecesi: 0
+p-değeri: 1.0000
+Yorum: İstatistiksel olarak anlamlı ilişki bulunamadı (p >= 0.05)
+
+
+VERİ DAĞILIMLARI
+================
+
+
+who_tumor_grade Dağılımı:
+------------------------
+who_tumor_grade  III  IV
+Cluster                 
+1                  0  11
+2                  2  20
+3                  0  11
+4                  0   8
+
+
+tumor_location Dağılımı:
+-----------------------
+tumor_location  Frontal  Occipital  Parietal  Temporal  Temporal-parietal
+Cluster                                                                  
+1                     2          0         4         5                  0
+2                     2          5         5         9                  1
+3                     4          2         2         3                  0
+4                     2          0         0         6                  0
+
+
+clinical_mgmt_methyl_status Dağılımı:
+------------------------------------
+clinical_mgmt_methyl_status  Methylated  Unmethylated
+Cluster                                              
+1                                     2             6
+2                                     3             8
+3                                     1             2
+4                                     0             1
+
+
+mgmt_methyl_stp27_prediction Dağılımı:
+-------------------------------------
+mgmt_methyl_stp27_prediction  DOĞRU  YANLIŞ
+Cluster                                    
+1                                 3       7
+2                                 5      12
+3                                 1       9
+4                                 2       4
+
+
+is_gcimp Dağılımı:
+-----------------
+is_gcimp  DOĞRU  YANLIŞ
+Cluster                
+1             0       7
+2             3       5
+3             1       2
+4             0       2
+
+
+chr10_del Dağılımı:
+------------------
+chr10_del  DOĞRU  YANLIŞ
+Cluster                 
+1             11       0
+2             16       6
+3              4       7
+4              7       1
+
+
+chr7_amp Dağılımı:
+-----------------
+chr7_amp  DOĞRU  YANLIŞ
+Cluster                
+1             8       3
+2            15       7
+3             4       7
+4             6       2
+
+
+codel_1p_19q Dağılımı:
+---------------------
+codel_1p_19q  YANLIŞ
+Cluster             
+1                 11
+2                 22
+3                 11
+4                  8
+
+
+CDKN2A Dağılımı:
+---------------
+CDKN2A   Del  Fus  No alteration
+Cluster                         
+1          5    1              5
+2         11    0             11
+3          7    0              4
+4          0    0              8
+
+
+EGFR Dağılımı:
+-------------
+EGFR     Amp  Amp;Fus  INDEL (frame-shift);Amp  Missense  Missense;Amp  No alteration
+Cluster                                                                              
+1          2        2                        0         0             1              6
+2          8        1                        1         0             4              8
+3          2        0                        0         1             1              7
+4          2        1                        0         1             2              2
+
+
+NF1 Dağılımı:
+------------
+NF1      INDEL  No alteration  Nonsense  Splice site
+Cluster                                             
+1            2              8         0            1
+2            1             21         0            0
+3            1              9         1            0
+4            1              7         0            0
+
+
+PDGFRA Dağılımı:
+---------------
+PDGFRA   Amp  No alteration
+Cluster                    
+1          3              8
+2          4             18
+3          0             11
+4          1              7
+
+
+PIK3CA Dağılımı:
+---------------
+PIK3CA   Amp  Missense  No alteration
+Cluster                              
+1          1         0             10
+2          0         4             18
+3          0         0             11
+4          0         1              7
+
+
+PIK3R1 Dağılımı:
+---------------
+PIK3R1   Fus  INDEL (in-frame)  Missense  No alteration  Nonsense
+Cluster                                                          
+1          0                 1         1              8         1
+2          2                 0         1             18         1
+3          0                 0         0             11         0
+4          0                 1         1              6         0
+
+
+PTEN Dağılımı:
+-------------
+PTEN     Del  Del;Fus  Fus  INDEL (frame-shift)  Missense  No alteration  Nonsense;Del  Splice site
+Cluster                                                                                            
+1          1        1    0                    1         2              5             0            1
+2          4        0    1                    1         4             12             0            0
+3          1        0    0                    3         2              5             0            0
+4          0        0    0                    0         3              4             1            0
+
+
+RB1 Dağılımı:
+------------
+RB1      INDEL (frame-shift)  Missense  No alteration  Nonsense  Splice site
+Cluster                                                                     
+1                          0         1              8         1            1
+2                          2         0             19         0            1
+3                          0         0             11         0            0
+4                          0         0              8         0            0
+
+
+TP53 Dağılımı:
+-------------
+TP53     INDEL (frame-shift)  Missense  No alteration  Nonsense  Splice site
+Cluster                                                                     
+1                          1         2              8         0            0
+2                          0         7             13         1            1
+3                          2         0              9         0            0
+4                          0         0              6         1            1
+
+
+TERTp_mut Dağılımı:
+------------------
+TERTp_mut  DOĞRU
+Cluster         
+1             11
+2             18
+3              8
+4              5
+
