@@ -35,7 +35,7 @@ Pillow>=8.0.0
 
 1. Clone the repository:
 ```
-git clone https://github.com/yourusername/HistoPath.git
+git clone https://github.com/BMGLab/HistoPath.git
 cd HistoPath
 ```
 
@@ -175,10 +175,3 @@ This project makes use of several open-source libraries and tools that deserve a
 
 Special thanks to the developers and contributors of these libraries for making this research possible.
 
-## Contributing
-
-Contributions to this project are welcome. Please feel free to submit a Pull Request.
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details. 
