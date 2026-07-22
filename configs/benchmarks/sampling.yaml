@@ -1,0 +1,35 @@
+# Sampling / tissue-mask (QC) benchmark
+# --------------------------------------------------------------------------
+# Compares tissue-vs-background detection methods on the 720 real patch PNGs
+# already in slides/. Without expert annotations this is an AGREEMENT study
+# between methods, NOT an accuracy study: Dice/IoU are reported as agreement,
+# and sensitivity/specificity become computable only once ground truth exists.
+benchmark: sampling_tissue_qc
+description: >
+  Tissue-mask / patch-QC comparison of the legacy fixed-RGB rule against a
+  hardened Otsu/HSV-saturation rule (and optional external QC tools) on the
+  720 extracted patch PNGs. Reported as method agreement in the absence of
+  ground-truth tissue annotations.
+
+primary_metrics:
+  - dice          # method-vs-method agreement (Dice) here; accuracy once GT exists
+  - iou           # method-vs-method agreement (IoU)
+  - sensitivity   # requires ground-truth annotations (currently uncomputable)
+  - specificity   # requires ground-truth annotations (currently uncomputable)
+
+comparators:
+  - legacy_RGB          # benchmarks/adapters/legacy_histoparser.py (runs)
+  - hardened_otsu_hsv   # src/histoparser/wsi/tissue_mask.py (runs)
+  - histoqc             # optional; failure record if unavailable
+  - tiatoolbox          # optional; failure record if unavailable
+
+inputs_required:
+  - 720 patch PNGs under slides/**/patch_*.png   # PRESENT
+  - ground-truth tissue/background annotations    # ABSENT (see data/annotations/README.md)
+
+status: runnable_on_available_data      # the AGREEMENT study runs today
+accuracy: blocked_missing_input          # accuracy (sensitivity/specificity/Dice-vs-GT)
+blocking_reason: >
+  No expert tissue-vs-background ground truth exists for these patches, so only
+  inter-method agreement can be computed. Collect >=1 blinded annotation set via
+  data/annotations/README.md to unlock accuracy. Never report agreement as accuracy.

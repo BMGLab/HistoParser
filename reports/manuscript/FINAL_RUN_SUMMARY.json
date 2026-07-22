@@ -1,0 +1,626 @@
+{
+  "cohort": {
+    "n_slides_clustered": 69,
+    "n_slides_with_features": 69,
+    "n_features_histology": 72,
+    "patient_grouping_counts": {
+      "PatientID_legacy": 34,
+      "case_id": 25,
+      "name_prefix": 25,
+      "conservative_group": 26
+    },
+    "cluster_distribution": {
+      "1": 20,
+      "2": 25,
+      "3": 14,
+      "4": 10
+    },
+    "slides_per_patient_legacy": {
+      "1": 2,
+      "2": 29,
+      "3": 3
+    },
+    "grouping_ambiguity_flag": "PatientID disagrees with case_id in 59/69 rows (issue 13)"
+  },
+  "clustering": {
+    "n_slides": 69,
+    "n_features": 72,
+    "feature_filtering": {
+      "n_kept": 48,
+      "n_removed": 24
+    },
+    "legacy_039cut": {
+      "n_clusters": 10,
+      "sizes": {
+        "1": 9,
+        "2": 3,
+        "3": 9,
+        "4": 6,
+        "5": 14,
+        "6": 8,
+        "7": 13,
+        "8": 3,
+        "9": 2,
+        "10": 2
+      },
+      "internal": {
+        "silhouette": 0.12777040453203078,
+        "calinski_harabasz": 9.498722182975044,
+        "davies_bouldin": 1.4582074038049513
+      },
+      "agreement_with_published_cluster": {
+        "adjusted_rand": 0.3019903313341282,
+        "adjusted_mutual_info": 0.4451152896754695,
+        "normalized_mutual_info": 0.519292388514623,
+        "variation_of_information": 2.385649277863205
+      }
+    },
+    "k_selection": {
+      "k_range": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "silhouette": {
+        "2": 0.1370595090909589,
+        "3": 0.13636820276255032,
+        "4": 0.14975782555862857,
+        "5": 0.15165865147858004,
+        "6": 0.1477889512692247,
+        "7": 0.12114859540096487,
+        "8": 0.11910755246096799
+      },
+      "calinski_harabasz": {
+        "2": 12.495531298963371,
+        "3": 13.296391722278296,
+        "4": 13.048591597214331,
+        "5": 12.36586677618429,
+        "6": 11.581357955493576,
+        "7": 10.76756231583728,
+        "8": 10.259112716911837
+      },
+      "davies_bouldin": {
+        "2": 1.9831303882033533,
+        "3": 1.7812676864151245,
+        "4": 1.776940556762229,
+        "5": 1.5536575428470063,
+        "6": 1.710949642968879,
+        "7": 1.7490098243847652,
+        "8": 1.6325770846073442
+      },
+      "consensus_ari": {
+        "2": 0.27647035390009367,
+        "3": 0.3152158012820947,
+        "4": 0.4048825971510871,
+        "5": 0.39469066294010613,
+        "6": 0.4245593776200429,
+        "7": 0.46681615632756457,
+        "8": 0.4720323023972558
+      },
+      "min_cluster_fraction": {
+        "2": 0.30434782608695654,
+        "3": 0.2898550724637681,
+        "4": 0.11594202898550725,
+        "5": 0.10144927536231885,
+        "6": 0.10144927536231885,
+        "7": 0.08695652173913043,
+        "8": 0.043478260869565216
+      },
+      "chosen_k": 6,
+      "decision_rule": "argmax consensus_ARI s.t. silhouette>=max_silhouette-0.02 and min_cluster_fraction>=0.05; ties -> higher CH"
+    },
+    "hardened": {
+      "chosen_k": 6,
+      "sizes": {
+        "sizes": {
+          "1": 9,
+          "2": 12,
+          "3": 20,
+          "4": 8,
+          "5": 13,
+          "6": 7
+        },
+        "n": 69,
+        "small_clusters": [],
+        "min_fraction": 0.10144927536231885
+      },
+      "internal": {
+        "silhouette": 0.1477889512692247,
+        "calinski_harabasz": 11.581357955493576,
+        "davies_bouldin": 1.710949642968879
+      },
+      "agreement_with_published_cluster": {
+        "adjusted_rand": 0.37057948647159134,
+        "adjusted_mutual_info": 0.49606138753457124,
+        "normalized_mutual_info": 0.5377942620693437,
+        "variation_of_information": 2.0375537515662683
+      },
+      "jaccard_stability": {
+        "1": 0.45968771968771965,
+        "2": 0.25437913393173184,
+        "3": 0.3711606437041219,
+        "4": 0.4266124099212334,
+        "5": 0.4628670210365257,
+        "6": 0.42815918286506527
+      },
+      "membership_confidence_mean": 0.7278741517822939,
+      "membership_entropy_mean": 0.9993149666344513
+    },
+    "k4_sensitivity": {
+      "internal": {
+        "silhouette": 0.14975782555862857,
+        "calinski_harabasz": 13.048591597214331,
+        "davies_bouldin": 1.776940556762229
+      },
+      "agreement_with_published_cluster": {
+        "adjusted_rand": 0.49900964615832233,
+        "adjusted_mutual_info": 0.5630583135733408,
+        "normalized_mutual_info": 0.5869612562906967,
+        "variation_of_information": 1.5851311710818239
+      },
+      "sizes": {
+        "1": 21,
+        "2": 20,
+        "3": 8,
+        "4": 20
+      }
+    },
+    "legacy_circular_selection": {
+      "n_kmeans_clusters": 3,
+      "k_best": 20,
+      "n_selected_union": 30,
+      "selected": [
+        "Gradient.Mag.HistEnergy",
+        "Gradient.Mag.HistEntropy",
+        "Gradient.Mag.Mean",
+        "Gradient.Mag.Std",
+        "Haralick.ASM.Range",
+        "Haralick.Contrast.Mean",
+        "Haralick.Contrast.Range",
+        "Haralick.Correlation.Range",
+        "Haralick.DifferenceEntropy.Mean",
+        "Haralick.DifferenceVariance.Mean",
+        "Haralick.Entropy.Mean",
+        "Haralick.IDM.Mean",
+        "Haralick.IMC2.Range",
+        "Haralick.SumAverage.Range",
+        "Haralick.SumEntropy.Mean",
+        "Haralick.SumOfSquares.Mean",
+        "Haralick.SumVariance.Mean",
+        "Haralick.SumVariance.Range",
+        "Intensity.HistEnergy",
+        "Intensity.IQR",
+        "Intensity.MAD",
+        "Intensity.MeanMedianDiff",
+        "Intensity.Median",
+        "Intensity.Min",
+        "Intensity.Skewness",
+        "Intensity.Std",
+        "Shape.EquivalentDiameter",
+        "Shape.FSD4",
+        "Shape.FractalDimension",
+        "Size.MinorAxisLength"
+      ],
+      "overlap_all_three": 11
+    },
+    "legacy_faithful_pipeline": {
+      "n_selected_features": 30,
+      "n_clusters": 4,
+      "sizes": {
+        "1": 10,
+        "2": 21,
+        "3": 15,
+        "4": 23
+      },
+      "agreement_with_published_cluster": {
+        "adjusted_rand": 0.5733983165811058,
+        "adjusted_mutual_info": 0.7045566154955412,
+        "normalized_mutual_info": 0.7205973307313038,
+        "variation_of_information": 1.076372170394827
+      },
+      "note": "0.39 Ward cut on circularly-selected features (published pipeline)."
+    }
+  },
+  "associations": {
+    "n_tests_total": 56,
+    "n_significant_raw": 2,
+    "n_significant_fdr": 0,
+    "prespecified": [
+      {
+        "variable": "TP53",
+        "raw_p": 0.3652694610778443,
+        "bh_q": 0.93937125748503,
+        "cramers_v": 0.5567764362830022
+      },
+      {
+        "variable": "PIK3CA",
+        "raw_p": 0.500998003992016,
+        "bh_q": 0.93937125748503,
+        "cramers_v": 0.7071067811865476
+      },
+      {
+        "variable": "chr10_del",
+        "raw_p": 1.0,
+        "bh_q": 1.0,
+        "cramers_v": 0.0
+      }
+    ],
+    "note": "Full table at reports/tables/associations_full.tsv; all tested vars included."
+  },
+  "tissue": {
+    "n_patches": 30,
+    "n_ok": 30,
+    "mean_legacy_tissue_fraction": 0.3507490793863932,
+    "mean_otsu_tissue_fraction": 0.405095895131429,
+    "mean_dice_legacy_vs_otsu": 0.7031926501307392,
+    "mean_iou_legacy_vs_otsu": 0.5528964684677743,
+    "interpretation": "AGREEMENT only; no expert tissue annotation available for accuracy."
+  },
+  "radiomics": {
+    "dataset_meta": {
+      "n_observations": 38,
+      "n_subjects": 18,
+      "segmentation": "automaticsegm",
+      "modalities": [
+        "T1",
+        "T2",
+        "T1GD",
+        "FLAIR"
+      ],
+      "regions": [
+        "ET",
+        "NC",
+        "ED"
+      ],
+      "n_features_total": 1728,
+      "overall_feature_nan_fraction": 0.0175,
+      "cluster_distribution": {
+        "1": 5,
+        "2": 14,
+        "3": 13,
+        "4": 6
+      },
+      "subjects_with_conflicting_cluster": 14,
+      "conflicting_subject_ids": [
+        "UPENN-GBM-00128_11",
+        "UPENN-GBM-00133_11",
+        "UPENN-GBM-00140_11",
+        "UPENN-GBM-00142_11",
+        "UPENN-GBM-00145_11",
+        "UPENN-GBM-00148_11",
+        "UPENN-GBM-00150_11",
+        "UPENN-GBM-00151_11",
+        "UPENN-GBM-00314_11",
+        "UPENN-GBM-00459_11",
+        "UPENN-GBM-00460_11",
+        "UPENN-GBM-00493_11",
+        "UPENN-GBM-00499_11",
+        "UPENN-GBM-00505_11"
+      ],
+      "subjects_fully_missing_mri": []
+    },
+    "regions": [
+      "ET"
+    ],
+    "k_features": 10,
+    "primary_model": "logreg_l2",
+    "primary_metric": "balanced_accuracy",
+    "permutation": [
+      {
+        "metric": "balanced_accuracy",
+        "model": "logreg_l2",
+        "observed": 0.246978021978022,
+        "n_perm": 50,
+        "perm_p_value": 0.37254901960784315,
+        "null_mean": 0.21600732600732597,
+        "null_p95": 0.3561355311355311,
+        "region": "ET"
+      }
+    ],
+    "primary_ci": [
+      {
+        "metric": "balanced_accuracy",
+        "level": "observation",
+        "point": 0.246978021978022,
+        "ci": [
+          0.13071581196581195,
+          0.3619127747252747
+        ],
+        "n_boot_valid": 100,
+        "region": "ET"
+      },
+      {
+        "metric": "balanced_accuracy",
+        "level": "patient",
+        "point": 0.37777777777777777,
+        "ci": [
+          0.10805555555555556,
+          0.6493803418803418
+        ],
+        "n_boot_valid": 100,
+        "region": "ET"
+      }
+    ],
+    "confusions": {
+      "ET:majority": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            4,
+            0
+          ],
+          [
+            0,
+            13,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0
+          ]
+        ]
+      },
+      "ET:stratified": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            10
+          ],
+          [
+            0,
+            1,
+            4,
+            1
+          ]
+        ]
+      },
+      "ET:logreg_l2": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            2,
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            5,
+            5,
+            3
+          ],
+          [
+            6,
+            1,
+            3,
+            3
+          ],
+          [
+            0,
+            2,
+            4,
+            0
+          ]
+        ]
+      },
+      "ET:linear_svc_calibrated": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            0,
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            9,
+            5,
+            0
+          ],
+          [
+            0,
+            6,
+            7,
+            0
+          ],
+          [
+            0,
+            2,
+            4,
+            0
+          ]
+        ]
+      },
+      "ET:random_forest": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            0,
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            11,
+            3,
+            0
+          ],
+          [
+            3,
+            4,
+            6,
+            0
+          ],
+          [
+            0,
+            3,
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    "class_scheme_sensitivity": {
+      "ET": {
+        "4class": 0.246978021978022,
+        "3class_merge_1_4": 0.5168165168165167,
+        "note": "3-class merge is exploratory/performance-driven, not biologically validated."
+      }
+    },
+    "inductive_target": {
+      "ET": {
+        "inductive_metric": 0.39423076923076916,
+        "historical_metric": 0.246978021978022,
+        "feasible_folds_ge3_classes": 18,
+        "n_folds": 18
+      }
+    },
+    "legacy_cleaned_comparison": {
+      "ET": 0.246978021978022,
+      "ED": 0.28305860805860805,
+      "note": "Legacy cleaned data lacks NC region entirely; ET+ED only."
+    }
+  },
+  "runtime": {
+    "timings": [
+      {
+        "stage": "cohort",
+        "wall_sec": 0.5958,
+        "cpu_sec": 0.5958,
+        "peak_python_mem_mb": 6.735
+      },
+      {
+        "stage": "clustering",
+        "wall_sec": 14.4146,
+        "cpu_sec": 14.493,
+        "peak_python_mem_mb": 10.37
+      },
+      {
+        "stage": "associations",
+        "wall_sec": 82.2458,
+        "cpu_sec": 82.2413,
+        "peak_python_mem_mb": 0.834
+      },
+      {
+        "stage": "tissue",
+        "wall_sec": 6.8346,
+        "cpu_sec": 6.834,
+        "peak_python_mem_mb": 77.65
+      },
+      {
+        "stage": "radiomics",
+        "wall_sec": 186.186,
+        "cpu_sec": 484.6541,
+        "peak_python_mem_mb": 14.501
+      }
+    ],
+    "hardware": {
+      "platform": "Linux-6.18.5-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count": 4,
+      "max_rss_kb_self": 217240,
+      "total_ram_gb": 16.86,
+      "gpu": "none-detected"
+    }
+  },
+  "run_summary": {
+    "mode": "smoke",
+    "stages_run": [
+      "cohort",
+      "clustering",
+      "associations",
+      "tissue",
+      "radiomics"
+    ],
+    "n_failures": 0,
+    "timings": [
+      {
+        "stage": "cohort",
+        "wall_sec": 0.5958,
+        "cpu_sec": 0.5958,
+        "peak_python_mem_mb": 6.735
+      },
+      {
+        "stage": "clustering",
+        "wall_sec": 14.4146,
+        "cpu_sec": 14.493,
+        "peak_python_mem_mb": 10.37
+      },
+      {
+        "stage": "associations",
+        "wall_sec": 82.2458,
+        "cpu_sec": 82.2413,
+        "peak_python_mem_mb": 0.834
+      },
+      {
+        "stage": "tissue",
+        "wall_sec": 6.8346,
+        "cpu_sec": 6.834,
+        "peak_python_mem_mb": 77.65
+      },
+      {
+        "stage": "radiomics",
+        "wall_sec": 186.186,
+        "cpu_sec": 484.6541,
+        "peak_python_mem_mb": 14.501
+      }
+    ]
+  }
+}

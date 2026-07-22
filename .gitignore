@@ -1,3 +1,33 @@
-output
-output_density
-slides
+# --- Legacy large data trees (already tracked historically; do not add MORE) ---
+# NOTE: these were committed before this .gitignore existed, so the ignore has no
+# effect on the already-tracked files (audit issue 17). Kept to prevent NEW large
+# files being added. Do not commit raw WSIs, MRI volumes, or patient exports.
+output/
+output_density/
+slides/
+
+# --- Generated analysis artifacts (regenerable; keep tidy metrics/tables/figures
+#     that are small, but do not commit bulky intermediates) ---
+reports/logs/
+reports/metrics/*.npy
+*.parquet
+
+# --- Python build / caches ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Environment ---
+.venv/
+venv/
+conda-lock.yml.tmp
+
+# --- OS cruft ---
+.DS_Store

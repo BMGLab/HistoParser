@@ -1,0 +1,203 @@
+# =============================================================================
+# HistoParser reproducible workflow
+# =============================================================================
+# A thin, transparent Snakemake wrapper around the installed ``histoparser`` CLI.
+#
+# Design goals
+# ------------
+# * Transparent  : every rule simply shells out to a documented CLI subcommand;
+#                  nothing is hidden. What the workflow runs is exactly what a
+#                  human would type by hand.
+# * Resumable    : each rule declares the concrete files it produces, so
+#                  Snakemake skips any stage whose outputs are already
+#                  up-to-date and only re-runs what changed.
+# * Reproducible : the scientific configuration is a single YAML file passed to
+#                  every stage via ``--config`` so a whole run is pinned by one
+#                  file (see ``CONFIG`` below).
+#
+# Dependency DAG (data flows top to bottom):
+#
+#     audit
+#       |         (audit regenerates the data-inventory / id-mapping tables)
+#       v
+#   +--------+  +-----------+  +--------+  +-----------+   input data tables
+#   |cluster |  | associate |  | tissue |  | radiomics |   are also inputs to
+#   +--------+  +-----------+  +--------+  +-----------+   each of these stages
+#       \___________ \____________ /____________/
+#                    v
+#                 figures            (built from the metrics JSON/TSV above)
+#                    |
+#                    v
+#                 report             (needs both the metrics AND the figures)
+#
+# Run it (from the repository root):
+#     snakemake -s workflow/Snakefile --cores 4
+#     snakemake -s workflow/Snakefile --cores 4 --config CONFIG=configs/smoke.yaml
+#
+# All paths below are written relative to the repository root, so invoke
+# Snakemake from the repo root (or pass ``--directory /path/to/HistoParser``).
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Configuration
+# -----------------------------------------------------------------------------
+# Default Snakemake configfile. Loading the hardened primary config makes its
+# contents available in Snakemake's ``config`` dict for introspection; the CLI
+# stages are pointed at a config file by path via the ``CONFIG`` variable below.
+configfile: "configs/hardened_primary.yaml"
+
+# CONFIG = path (repo-root relative) of the histoparser YAML config handed to
+# every CLI subcommand. Override on the command line without editing this file:
+#     snakemake ... --config CONFIG=configs/smoke.yaml
+#     snakemake ... --config CONFIG=configs/legacy_reproduction.yaml
+CONFIG = config.get("CONFIG", "configs/hardened_primary.yaml")
+
+
+# -----------------------------------------------------------------------------
+# Concrete input data tables already present in the repository.
+# These are the raw tables the analysis stages consume; listing them as rule
+# inputs makes the DAG re-run a stage if its underlying data changes.
+# -----------------------------------------------------------------------------
+CLUSTER_GENETIC   = "Cluster_result_analysis/cluster_genetic.csv"   # 69-slide clusters + genomics
+CLUSTER_CLINICAL  = "Cluster_result_analysis/cluster_mmc2.csv"      # 69-slide clusters + clinical
+HISTO_DENSITY_DIR = "output_density"                                # per-slide nuclear features
+CAPTK_DIR         = "MR/radiomic_features_CaPTk"                    # MRI radiomics features
+RADIOMICS_ID_MAP  = "data/manifests/radiomics_id_map.tsv"          # MRI<->slide id crosswalk
+SLIDES_DIR        = "slides"                                        # patch PNGs (tissue rule)
+
+# Audit stage products (also serve as the upstream sentinel for the DAG).
+AUDIT_INVENTORY = "reports/audit/DATA_INVENTORY.tsv"
+AUDIT_IDMAP     = "reports/audit/ID_MAPPING_AUDIT.tsv"
+
+
+# -----------------------------------------------------------------------------
+# rule all: the default target. Requests the final manuscript reports and the
+# figures sentinel; Snakemake pulls in every upstream stage automatically.
+# -----------------------------------------------------------------------------
+rule all:
+    input:
+        "reports/manuscript/FINAL_RUN_SUMMARY.json",
+        "reports/manuscript/RESULTS_FROM_CODE.md",
+        "reports/figures/.figures_done",
+
+
+# -----------------------------------------------------------------------------
+# audit: regenerate the data-inventory and id-mapping audit tables from the
+# tracked repository contents. Takes no config. Upstream of every analysis rule.
+# -----------------------------------------------------------------------------
+rule audit:
+    output:
+        AUDIT_INVENTORY,
+        AUDIT_IDMAP,
+    shell:
+        "histoparser audit"
+
+
+# -----------------------------------------------------------------------------
+# cluster: morphology clustering, k-selection, stability and agreement.
+# Writes reports/metrics/clustering.json (plus supporting tables).
+# -----------------------------------------------------------------------------
+rule cluster:
+    input:
+        AUDIT_INVENTORY,
+        CLUSTER_GENETIC,
+        HISTO_DENSITY_DIR,
+    output:
+        "reports/metrics/clustering.json",
+    params:
+        cfg=CONFIG,
+    shell:
+        "histoparser cluster --config {params.cfg}"
+
+
+# -----------------------------------------------------------------------------
+# associate: patient-aware genomic + clinical associations with BH-FDR.
+# Writes the summary JSON and the full per-test table.
+# -----------------------------------------------------------------------------
+rule associate:
+    input:
+        AUDIT_INVENTORY,
+        CLUSTER_GENETIC,
+        CLUSTER_CLINICAL,
+    output:
+        "reports/metrics/associations.json",
+        "reports/tables/associations_full.tsv",
+    params:
+        cfg=CONFIG,
+    shell:
+        "histoparser associate --config {params.cfg}"
+
+
+# -----------------------------------------------------------------------------
+# radiomics: MRI radiomics -> cluster prediction (LOPO nested CV).
+# Writes reports/metrics/radiomics.json (plus supporting tables).
+# -----------------------------------------------------------------------------
+rule radiomics:
+    input:
+        AUDIT_INVENTORY,
+        CAPTK_DIR,
+        RADIOMICS_ID_MAP,
+        CLUSTER_GENETIC,
+    output:
+        "reports/metrics/radiomics.json",
+    params:
+        cfg=CONFIG,
+    shell:
+        "histoparser model-radiomics --config {params.cfg}"
+
+
+# -----------------------------------------------------------------------------
+# tissue: legacy-RGB vs Otsu tissue-rule AGREEMENT on the patch PNGs.
+# Writes reports/metrics/tissue_rule_agreement.json.
+# -----------------------------------------------------------------------------
+rule tissue:
+    input:
+        AUDIT_INVENTORY,
+        SLIDES_DIR,
+    output:
+        "reports/metrics/tissue_rule_agreement.json",
+    params:
+        cfg=CONFIG,
+    shell:
+        "histoparser tissue --config {params.cfg}"
+
+
+# -----------------------------------------------------------------------------
+# figures: build every publication figure from the tidy metrics/tables above.
+# The figure functions tolerate missing inputs, so we depend on all four metric
+# products and let build_all_figures() draw whatever is available. The output is
+# a sentinel file (touched by Snakemake after the shell succeeds) because the
+# concrete figure filenames vary; the sentinel keeps the stage resumable.
+# -----------------------------------------------------------------------------
+rule figures:
+    input:
+        "reports/metrics/clustering.json",
+        "reports/metrics/associations.json",
+        "reports/tables/associations_full.tsv",
+        "reports/metrics/radiomics.json",
+        "reports/metrics/tissue_rule_agreement.json",
+    output:
+        touch("reports/figures/.figures_done"),
+    shell:
+        'python -c "from histoparser.plotting.figures import build_all_figures; build_all_figures()"'
+
+
+# -----------------------------------------------------------------------------
+# report: assemble the manuscript-facing bundle strictly from the metrics, and
+# regenerate RESULTS_FROM_CODE.md. Depends on the metrics AND the figures so the
+# report is never built ahead of the artifacts it references.
+# -----------------------------------------------------------------------------
+rule report:
+    input:
+        "reports/metrics/clustering.json",
+        "reports/metrics/associations.json",
+        "reports/metrics/radiomics.json",
+        "reports/metrics/tissue_rule_agreement.json",
+        "reports/figures/.figures_done",
+    output:
+        "reports/manuscript/FINAL_RUN_SUMMARY.json",
+        "reports/manuscript/RESULTS_FROM_CODE.md",
+    params:
+        cfg=CONFIG,
+    shell:
+        "histoparser report --config {params.cfg}"

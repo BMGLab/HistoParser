@@ -1,0 +1,36 @@
+# MRI radiomics prediction benchmark (manuscript centerpiece)
+# --------------------------------------------------------------------------
+# Fully runnable: the CaPTk radiomic-feature CSVs (MR/radiomic_features_CaPTk/)
+# plus the reconstructed 38-observation / 18-patient cluster targets drive the
+# leave-one-person-out nested cross-validation. Optional PyRadiomics IBSI
+# re-extraction is a failure record (raw NIfTI volumes + masks are absent).
+benchmark: mri_radiomics_prediction
+description: >
+  Predict the HistoParser morphology cluster from MRI radiomics using
+  leave-one-person-out (LeaveOneGroupOut on patient) nested CV per region, with a
+  prespecified low-complexity primary model. CaPTk features are the primary
+  source; PyRadiomics is an optional alternative extractor.
+
+primary_metrics:
+  - balanced_accuracy   # primary
+  - macro_f1            # co-primary secondary
+  - matthews_corrcoef   # MCC
+  - auroc               # one-vs-rest, only when class support >= 2 in test fold
+
+comparators:
+  - captk               # imported, primary radiomics source (PRESENT)
+  - pyradiomics         # optional; failure record (no NIfTI volumes/masks)
+
+inputs_required:
+  - MR/radiomic_features_CaPTk/ CSVs                         # PRESENT
+  - reconstructed 38-obs / 18-patient cluster targets        # PRESENT
+  - data/manifests/radiomics_id_map.tsv                      # PRESENT
+  - raw NIfTI image volumes + segmentation masks             # ABSENT (PyRadiomics only)
+
+status: runnable_on_available_data
+reextraction: blocked_missing_input   # PyRadiomics IBSI extraction from raw volumes
+blocking_reason: >
+  The primary radiomics path runs entirely from the committed CaPTk CSVs. Only
+  the optional PyRadiomics IBSI re-extraction is blocked: it needs paired NIfTI
+  image volumes and masks, which are absent. That comparator returns a failure
+  record; the primary benchmark is unaffected.

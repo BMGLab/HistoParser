@@ -1,0 +1,23 @@
+{
+  "n_slides_clustered": 69,
+  "n_slides_with_features": 69,
+  "n_features_histology": 72,
+  "patient_grouping_counts": {
+    "PatientID_legacy": 34,
+    "case_id": 25,
+    "name_prefix": 25,
+    "conservative_group": 26
+  },
+  "cluster_distribution": {
+    "1": 20,
+    "2": 25,
+    "3": 14,
+    "4": 10
+  },
+  "slides_per_patient_legacy": {
+    "1": 2,
+    "2": 29,
+    "3": 3
+  },
+  "grouping_ambiguity_flag": "PatientID disagrees with case_id in 59/69 rows (issue 13)"
+}

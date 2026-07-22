@@ -1,0 +1,3 @@
+metric	level	point	ci	n_boot_valid	region
+balanced_accuracy	observation	0.246978021978022	[0.13071581196581195, 0.3619127747252747]	100	ET
+balanced_accuracy	patient	0.37777777777777777	[0.10805555555555556, 0.6493803418803418]	100	ET

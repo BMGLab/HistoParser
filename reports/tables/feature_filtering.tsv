@@ -1,0 +1,73 @@
+feature	status	reason
+Intensity.Min	kept	
+Intensity.Max	kept	
+Intensity.Median	kept	
+Intensity.MeanMedianDiff	kept	
+Intensity.MAD	kept	
+Intensity.Kurtosis	kept	
+Intensity.HistEntropy	kept	
+Orientation.Orientation	kept	
+Size.Perimeter	kept	
+Shape.Circularity	kept	
+Shape.EquivalentDiameter	kept	
+Shape.Extent	kept	
+Shape.FractalDimension	kept	
+Shape.MinorMajorAxisRatio	kept	
+Shape.Solidity	kept	
+Shape.HuMoments2	kept	
+Shape.HuMoments3	kept	
+Haralick.ASM.Mean	kept	
+Haralick.ASM.Range	kept	
+Haralick.Correlation.Mean	kept	
+Haralick.Correlation.Range	kept	
+Haralick.SumOfSquares.Range	kept	
+Haralick.IDM.Range	kept	
+Haralick.SumAverage.Mean	kept	
+Haralick.SumAverage.Range	kept	
+Haralick.SumVariance.Mean	kept	
+Haralick.SumVariance.Range	kept	
+Haralick.SumEntropy.Range	kept	
+Haralick.Entropy.Range	kept	
+Haralick.DifferenceVariance.Range	kept	
+Haralick.DifferenceEntropy.Range	kept	
+Haralick.IMC1.Mean	kept	
+Haralick.IMC1.Range	kept	
+Haralick.IMC2.Mean	kept	
+Haralick.IMC2.Range	kept	
+Gradient.Mag.Mean	kept	
+Gradient.Mag.Std	kept	
+Gradient.Mag.Skewness	kept	
+Gradient.Mag.Kurtosis	kept	
+Gradient.Mag.HistEnergy	kept	
+Gradient.Canny.Sum	kept	
+Gradient.Canny.Mean	kept	
+Shape.FSD1	kept	
+Shape.FSD2	kept	
+Shape.FSD3	kept	
+Shape.FSD4	kept	
+Shape.FSD5	kept	
+Shape.FSD6	kept	
+Shape.HuMoments4	removed	near_zero_variance(var=2.55e-09)
+Shape.HuMoments5	removed	near_zero_variance(var=7.32e-12)
+Shape.HuMoments6	removed	near_zero_variance(var=4.34e-10)
+Shape.HuMoments7	removed	near_zero_variance(var=2.96e-14)
+Intensity.Mean	removed	corr_redundant_with=Intensity.Median(|rho|>=0.95)
+Intensity.Std	removed	corr_redundant_with=Intensity.IQR(|rho|>=0.95)
+Intensity.IQR	removed	corr_redundant_with=Intensity.MAD(|rho|>=0.95)
+Intensity.Skewness	removed	corr_redundant_with=Intensity.Kurtosis(|rho|>=0.95)
+Intensity.HistEnergy	removed	corr_redundant_with=Intensity.HistEntropy(|rho|>=0.95)
+Size.Area	removed	corr_redundant_with=Size.ConvexHullArea(|rho|>=0.95)
+Size.ConvexHullArea	removed	corr_redundant_with=Size.Perimeter(|rho|>=0.95)
+Size.MajorAxisLength	removed	corr_redundant_with=Size.Perimeter(|rho|>=0.95)
+Size.MinorAxisLength	removed	corr_redundant_with=Shape.EquivalentDiameter(|rho|>=0.95)
+Shape.Eccentricity	removed	corr_redundant_with=Shape.MinorMajorAxisRatio(|rho|>=0.95)
+Shape.HuMoments1	removed	corr_redundant_with=Shape.HuMoments2(|rho|>=0.95)
+Haralick.Contrast.Mean	removed	corr_redundant_with=Haralick.Contrast.Range(|rho|>=0.95)
+Haralick.SumOfSquares.Mean	removed	corr_redundant_with=Haralick.SumVariance.Mean(|rho|>=0.95)
+Haralick.IDM.Mean	removed	corr_redundant_with=Haralick.Entropy.Mean(|rho|>=0.95)
+Haralick.SumEntropy.Mean	removed	corr_redundant_with=Haralick.Entropy.Mean(|rho|>=0.95)
+Haralick.Entropy.Mean	removed	corr_redundant_with=Haralick.DifferenceVariance.Mean(|rho|>=0.95)
+Haralick.Contrast.Range	removed	corr_redundant_with=Haralick.DifferenceEntropy.Mean(|rho|>=0.95)
+Haralick.DifferenceVariance.Mean	removed	corr_redundant_with=Haralick.DifferenceEntropy.Mean(|rho|>=0.95)
+Haralick.DifferenceEntropy.Mean	removed	corr_redundant_with=Gradient.Mag.Mean(|rho|>=0.95)
+Gradient.Mag.HistEntropy	removed	corr_redundant_with=Gradient.Mag.HistEnergy(|rho|>=0.95)

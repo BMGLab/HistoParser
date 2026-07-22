@@ -1,0 +1,31 @@
+# Legacy reproduction configuration: reproduces the original scripts' choices,
+# including circular feature selection and the 0.39 Ward cut. Results here are
+# labelled exploratory / potentially optimistic (see LEGACY_COMPATIBILITY_NOTES.md).
+mode: legacy_reproduction
+
+data:
+  cluster_genetic: Cluster_result_analysis/cluster_genetic.csv
+  cluster_clinical: Cluster_result_analysis/cluster_mmc2.csv
+  histo_density_dir: output_density
+  captk_dir: MR/radiomic_features_CaPTk
+  radiomics_id_map: data/manifests/radiomics_id_map.tsv
+
+params:
+  seeds: {python: 42, numpy: 42, sklearn: 42, bootstrap: 42, permutation: 42}
+  # legacy clustering choices
+  ward_cut_fraction: 0.39
+  kmeans_selection_clusters: 3
+  # legacy radiomics: ET+ED only (cleaned_subjects_data), no NC
+  segmentation: cleaned_legacy
+  regions: [ET, ED]
+  radiomics_k_features: 15
+  primary_model: logreg_l2
+  primary_metric: balanced_accuracy
+  # legacy global (non-fold) selection is compared against in-fold selection
+  global_feature_selection: true
+  patient_grouping: PatientID_legacy
+  bootstrap_clustering: 100
+  bootstrap_assoc: 500
+  monte_carlo: 2000
+  bootstrap_radiomics: 500
+  permutations: 200

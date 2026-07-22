@@ -1,0 +1,37 @@
+# Hardened primary configuration: leakage-resistant, deterministic, patient-aware.
+mode: hardened_primary
+
+data:
+  cluster_genetic: Cluster_result_analysis/cluster_genetic.csv
+  cluster_clinical: Cluster_result_analysis/cluster_mmc2.csv
+  histo_density_dir: output_density
+  captk_dir: MR/radiomic_features_CaPTk
+  radiomics_id_map: data/manifests/radiomics_id_map.tsv
+  # WSIs / annotations are optional and absent here; see MISSING_INPUTS.md
+  wsi_dir: null
+  annotations_dir: data/annotations
+
+params:
+  seeds:
+    python: 20240722
+    numpy: 20240722
+    sklearn: 20240722
+    bootstrap: 12345
+    permutation: 67890
+  # clustering (pairwise-consensus cost is capped, so 200 is fast)
+  bootstrap_clustering: 200
+  # associations (exploratory family; 1000 bootstrap / 5000 MC are robust and tractable)
+  bootstrap_assoc: 1000
+  monte_carlo: 5000
+  # radiomics
+  segmentation: automaticsegm
+  regions: [ET, NC, ED]
+  radiomics_k_features: 15
+  bootstrap_radiomics: 2000
+  permutations: 1000
+  primary_model: logreg_l2
+  primary_metric: balanced_accuracy
+  # grouping
+  patient_grouping: conservative_group
+  alpha: 0.05
+  confidence_level: 0.95

@@ -1,0 +1,35 @@
+# Conda environment for the HistoParser analysis + benchmarking package.
+# The CORE analysis (clustering, associations, radiomics LOPO) needs only the
+# scientific-Python stack below. Heavy, conflict-prone comparators (HistomicsTK,
+# StarDist, HoVer-Net, TIAToolbox) are intentionally NOT pinned here; install them
+# in a separate isolated environment/container (see reports/audit/MISSING_INPUTS.md
+# and benchmarks/adapters/). OpenSlide requires the system library `openslide-tools`.
+name: histoparser
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.23
+  - pandas>=1.5
+  - scipy>=1.9
+  - scikit-learn>=1.1
+  - matplotlib-base>=3.6
+  - pyyaml>=6.0
+  - pyarrow>=10.0
+  - statsmodels>=0.13
+  # testing / quality
+  - pytest>=7.0
+  - pytest-cov>=4.0
+  - ruff>=0.1
+  # optional WSI stack (needs system openslide-tools; comment in if you have WSIs)
+  # - openslide-python>=1.1
+  # - scikit-image>=0.19
+  # - pillow>=8.0
+  # workflow engine
+  - snakemake-minimal>=7.0
+  - pip
+  - pip:
+      - -e .
+# To create:  conda env create -f environment.yml && conda activate histoparser
+# HistomicsTK (Apache-2.0) is best installed separately: pip install histomicstk
+#   (requires large_image, girder-client, and a working openslide).

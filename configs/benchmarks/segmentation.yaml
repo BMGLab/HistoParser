@@ -1,0 +1,37 @@
+# Nuclear segmentation benchmark
+# --------------------------------------------------------------------------
+# Cross-method nuclear instance-segmentation comparison. Cannot execute in this
+# checkout: the canonical HistomicsTK/Kofahi segmenter is not installed, the
+# deep comparators (StarDist, HoVer-Net) are not installed, the WSIs/patches at
+# native resolution are absent, and there are no ground-truth nuclear masks.
+benchmark: nuclear_segmentation
+description: >
+  Instance-level nuclear segmentation quality of the canonical HistoParser
+  HistomicsTK/Kofahi segmenter against deep comparators (StarDist, HoVer-Net),
+  scored against expert nuclear instance masks.
+
+primary_metrics:
+  - pq     # panoptic quality
+  - dq     # detection quality
+  - sq     # segmentation quality
+  - aji    # aggregated Jaccard index
+  - dice
+  - f1     # detection F1
+
+comparators:
+  - histomicstk_kofahi   # canonical; failure record (HistomicsTK not installed)
+  - stardist             # optional; failure record if unavailable
+  - hovernet             # optional; failure record if unavailable
+
+inputs_required:
+  - whole-slide images / native-resolution patches   # ABSENT
+  - HistomicsTK + OpenSlide environment               # ABSENT
+  - StarDist / HoVer-Net installs + weights + GPU      # ABSENT
+  - ground-truth nuclear instance masks                # ABSENT
+
+status: blocked_missing_input
+blocking_reason: >
+  No segmentation backend runs here (HistomicsTK, StarDist, HoVer-Net all
+  uninstalled), the WSIs/patches at native resolution are absent, and there are
+  no expert nuclear masks to score against. All comparators return explicit
+  failure records (benchmarks/adapters/). See reports/audit/MISSING_INPUTS.md.

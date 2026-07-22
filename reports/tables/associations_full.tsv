@@ -1,0 +1,57 @@
+variable	n_patients	table_shape	test	raw_p	cramers_v	cramers_v_ci	odds_ratio	min_expected	hypothesis	note	bh_q	significant_raw	significant_fdr	family	grouping
+EGFR	13	(4, 4)	monte_carlo_exact_RxC	0.16367265469061876	0.36004114991154773	(0.32940024681717706, 0.8388146409726667)		0.07692307692307693	exploratory		0.93937125748503	False	False	genomic	conservative_group
+CDKN2A	13	(4, 2)	monte_carlo_exact_RxC	0.18562874251497005	0.904534033733291	(0.9045340337332908, 0.9534625892455925)		0.07692307692307693	exploratory		0.93937125748503	False	False	genomic	conservative_group
+tumor_location	18	(4, 4)	monte_carlo_exact_RxC	0.36327345309381237	0.12689884288885625	(0.0, 0.6659705634132722)		0.05555555555555555	exploratory		0.93937125748503	False	False	genomic	conservative_group
+TP53	8	(3, 4)	monte_carlo_exact_RxC	0.3652694610778443	0.5567764362830022	(0.0, 0.9999999999999999)		0.125	prespecified		0.93937125748503	False	False	genomic	conservative_group
+mgmt_methyl_stp27_prediction	18	(4, 2)	monte_carlo_exact_RxC	0.3772455089820359	0.1853123291652753	(0.0, 0.7541860428308108)		0.2777777777777778	exploratory		0.93937125748503	False	False	genomic	conservative_group
+clinical_mgmt_methyl_status	16	(4, 2)	monte_carlo_exact_RxC	0.4930139720558882	0.20203050891044216	(0.0, 0.9258200997725515)		0.25	exploratory		0.93937125748503	False	False	genomic	conservative_group
+PIK3CA	4	(3, 2)	monte_carlo_exact_RxC	0.500998003992016	0.7071067811865476	(0.7071067811865476, 1.0)		0.25	prespecified		0.93937125748503	False	False	genomic	conservative_group
+neg_control_random	26	(4, 2)	monte_carlo_exact_RxC	0.500998003992016	0.0	(0.0, 0.47437455946008894)		0.34615384615384615	negative_control		0.93937125748503	False	False	genomic	conservative_group
+is_gcimp	16	(4, 2)	monte_carlo_exact_RxC	0.6766467065868264	0.0	(0.0, 0.628887110625643)		0.125	exploratory		1.0	False	False	genomic	conservative_group
+chr7_amp	18	(4, 2)	monte_carlo_exact_RxC	1.0	0.0	(0.0, 0.5918758550655967)		0.16666666666666666	exploratory		1.0	False	False	genomic	conservative_group
+chr10_del	18	(4, 2)	monte_carlo_exact_RxC	1.0	0.0	(0.0, 0.42392699114270704)		0.05555555555555555	prespecified		1.0	False	False	genomic	conservative_group
+NF1	4	(2, 3)	monte_carlo_exact_RxC	1.0	0.0	(0.0, 1.0)		0.5	exploratory		1.0	False	False	genomic	conservative_group
+PTEN	12	(4, 6)	monte_carlo_exact_RxC	1.0	0.0	(0.0, 0.5687564409441627)		0.08333333333333333	exploratory		1.0	False	False	genomic	conservative_group
+PIK3R1	3	(2, 3)	monte_carlo_exact_RxC	1.0		(1.0000000000000002, 1.0000000000000002)		0.3333333333333333	exploratory		1.0	False	False	genomic	conservative_group
+RB1	3	(2, 3)	monte_carlo_exact_RxC	1.0		(1.0000000000000002, 1.0000000000000002)		0.3333333333333333	exploratory		1.0	False	False	genomic	conservative_group
+who_tumor_grade	18	(4, 1)	skipped			(nan, nan)			exploratory	insufficient variation at patient level		False	False	genomic	conservative_group
+codel_1p_19q	18	(4, 1)	skipped			(nan, nan)			exploratory	insufficient variation at patient level		False	False	genomic	conservative_group
+PDGFRA	6	(4, 1)	skipped			(nan, nan)			exploratory	insufficient variation at patient level		False	False	genomic	conservative_group
+TERTp_mut	17	(4, 1)	skipped			(nan, nan)			exploratory	insufficient variation at patient level		False	False	genomic	conservative_group
+tumor_site	34	(4, 5)	monte_carlo_exact_RxC	0.0998003992015968	0.25149158211164013	(0.158340785319984, 0.5582556374383629)		0.23529411764705882	exploratory		0.467065868263473	False	False	clinical	conservative_group
+sex	34	(4, 2)	monte_carlo_exact_RxC	0.10379241516966067	0.30125164069330507	(0.0, 0.5813807641091526)		1.6470588235294117	exploratory		0.467065868263473	False	False	clinical	conservative_group
+path_diagnosis	34	(4, 4)	monte_carlo_exact_RxC	0.2155688622754491	0.16820154918699173	(0.0, 0.43812051793596574)		0.11764705882352941	exploratory		0.6467065868263473	False	False	clinical	conservative_group
+sample_type	34	(4, 2)	monte_carlo_exact_RxC	0.32335329341317365	0.09178528842089508	(0.0, 0.6256987597829218)		0.35294117647058826	exploratory		0.7275449101796407	False	False	clinical	conservative_group
+idh1_r132h_mut_status	26	(4, 2)	monte_carlo_exact_RxC	0.4431137724550898	0.02837521769195828	(0.0, 0.6961620908457462)		0.46153846153846156	exploratory		0.7976047904191617	False	False	clinical	conservative_group
+mgmt_methyl_status	24	(4, 2)	monte_carlo_exact_RxC	0.6167664670658682	0.0	(0.0, 0.7243286679947942)		1.1666666666666667	exploratory		0.8682634730538922	False	False	clinical	conservative_group
+who_tumor_grade	27	(4, 3)	monte_carlo_exact_RxC	0.8003992015968064	0.0	(0.0, 0.5122121903913788)		0.14814814814814814	exploratory		0.8682634730538922	False	False	clinical	conservative_group
+neg_control_random	34	(4, 2)	monte_carlo_exact_RxC	0.8003992015968064	0.0	(0.0, 0.4682570531034437)		1.7647058823529411	negative_control		0.8682634730538922	False	False	clinical	conservative_group
+tumor_laterality	34	(4, 2)	monte_carlo_exact_RxC	0.8682634730538922	0.0	(0.0, 0.3896766955601796)		1.8823529411764706	exploratory		0.8682634730538922	False	False	clinical	conservative_group
+chr10_del	26	(4, 2)	monte_carlo_exact_RxC	0.011976047904191617	0.5315757249186153	(0.0, 0.9574271077563381)		0.7692307692307693	prespecified		0.19161676646706588	True	False	genomic	PatientID_legacy
+TP53	12	(4, 4)	monte_carlo_exact_RxC	0.043912175648702596	0.5114431288756103	(0.4724881759743885, 0.9486832980505138)		0.3333333333333333	prespecified		0.35129740518962077	True	False	genomic	PatientID_legacy
+tumor_location	26	(4, 4)	monte_carlo_exact_RxC	0.08383233532934131	0.2989168868772659	(0.12345971380548272, 0.5852976454455566)		0.46153846153846156	exploratory		0.35129740518962077	False	False	genomic	PatientID_legacy
+chr7_amp	26	(4, 2)	monte_carlo_exact_RxC	0.10179640718562874	0.36887577857147036	(0.0, 0.7988299733718787)		1.0769230769230769	exploratory		0.35129740518962077	False	False	genomic	PatientID_legacy
+EGFR	20	(4, 5)	monte_carlo_exact_RxC	0.11976047904191617	0.2895158794340036	(0.0, 0.7914246925585003)		0.2	exploratory		0.35129740518962077	False	False	genomic	PatientID_legacy
+CDKN2A	17	(4, 2)	monte_carlo_exact_RxC	0.1317365269461078	0.5477225575051661	(0.33333333333333326, 0.9309493362512627)		0.11764705882352941	exploratory		0.35129740518962077	False	False	genomic	PatientID_legacy
+PIK3CA	5	(3, 2)	monte_carlo_exact_RxC	0.22355289421157684	0.8164965809277263	(0.816496580927726, 1.0)		0.2	prespecified		0.5109780439121756	False	False	genomic	PatientID_legacy
+neg_control_random	34	(4, 2)	monte_carlo_exact_RxC	0.2894211576846307	0.15287424804160346	(0.0, 0.5778529235632004)		1.1764705882352942	negative_control		0.5788423153692615	False	False	genomic	PatientID_legacy
+is_gcimp	20	(4, 2)	monte_carlo_exact_RxC	0.41916167664670656	0.0	(0.0, 0.5979530161488024)		0.6	exploratory		0.7451763140385894	False	False	genomic	PatientID_legacy
+PIK3R1	7	(4, 4)	monte_carlo_exact_RxC	0.5588822355289421	1.2166747166629524e-08	(0.0, 1.0)		0.14285714285714285	exploratory		0.8942115768463074	False	False	genomic	PatientID_legacy
+PTEN	16	(4, 7)	monte_carlo_exact_RxC	0.6207584830339321	0.0	(0.0, 0.7817465745065711)		0.1875	exploratory		0.9021956087824351	False	False	genomic	PatientID_legacy
+mgmt_methyl_stp27_prediction	25	(4, 2)	monte_carlo_exact_RxC	0.6766467065868264	0.0	(0.0, 0.5080553899410118)		0.96	exploratory		0.9021956087824351	False	False	genomic	PatientID_legacy
+who_tumor_grade	26	(4, 2)	monte_carlo_exact_RxC	1.0	0.0	(0.0, 0.3598940283962424)		0.15384615384615385	exploratory		1.0	False	False	genomic	PatientID_legacy
+clinical_mgmt_methyl_status	23	(4, 2)	monte_carlo_exact_RxC	1.0	0.0	(0.0, 0.4938235566147629)		1.0434782608695652	exploratory		1.0	False	False	genomic	PatientID_legacy
+NF1	5	(4, 3)	monte_carlo_exact_RxC	1.0	0.0	(0.0, 1.0000000000000002)		0.2	exploratory		1.0	False	False	genomic	PatientID_legacy
+RB1	3	(2, 3)	monte_carlo_exact_RxC	1.0		(1.0000000000000002, 1.0000000000000002)		0.3333333333333333	exploratory		1.0	False	False	genomic	PatientID_legacy
+codel_1p_19q	26	(4, 1)	skipped			(nan, nan)			exploratory	insufficient variation at patient level		False	False	genomic	PatientID_legacy
+PDGFRA	7	(3, 1)	skipped			(nan, nan)			exploratory	insufficient variation at patient level		False	False	genomic	PatientID_legacy
+TERTp_mut	25	(4, 1)	skipped			(nan, nan)			exploratory	insufficient variation at patient level		False	False	genomic	PatientID_legacy
+tumor_site	34	(4, 5)	monte_carlo_exact_RxC	0.0998003992015968	0.25149158211164013	(0.15708902429016178, 0.5647576827084715)		0.23529411764705882	exploratory		0.467065868263473	False	False	clinical	PatientID_legacy
+sex	34	(4, 2)	monte_carlo_exact_RxC	0.10379241516966067	0.30125164069330507	(0.016260513425934674, 0.6368113237839527)		1.6470588235294117	exploratory		0.467065868263473	False	False	clinical	PatientID_legacy
+path_diagnosis	34	(4, 4)	monte_carlo_exact_RxC	0.2155688622754491	0.16820154918699173	(0.0, 0.4768862191436567)		0.11764705882352941	exploratory		0.6467065868263473	False	False	clinical	PatientID_legacy
+sample_type	34	(4, 2)	monte_carlo_exact_RxC	0.32335329341317365	0.09178528842089508	(0.0, 0.6435655460706629)		0.35294117647058826	exploratory		0.7275449101796407	False	False	clinical	PatientID_legacy
+idh1_r132h_mut_status	26	(4, 2)	monte_carlo_exact_RxC	0.4431137724550898	0.02837521769195828	(0.0, 0.5396178669414367)		0.46153846153846156	exploratory		0.7976047904191617	False	False	clinical	PatientID_legacy
+mgmt_methyl_status	24	(4, 2)	monte_carlo_exact_RxC	0.6167664670658682	0.0	(0.0, 0.5638554952275662)		1.1666666666666667	exploratory		0.8682634730538922	False	False	clinical	PatientID_legacy
+who_tumor_grade	27	(4, 3)	monte_carlo_exact_RxC	0.8003992015968064	0.0	(0.0, 0.4940184529800479)		0.14814814814814814	exploratory		0.8682634730538922	False	False	clinical	PatientID_legacy
+neg_control_random	34	(4, 2)	monte_carlo_exact_RxC	0.8003992015968064	0.0	(0.0, 0.480307842852146)		1.7647058823529411	negative_control		0.8682634730538922	False	False	clinical	PatientID_legacy
+tumor_laterality	34	(4, 2)	monte_carlo_exact_RxC	0.8682634730538922	0.0	(0.0, 0.4414054429778422)		1.8823529411764706	exploratory		0.8682634730538922	False	False	clinical	PatientID_legacy

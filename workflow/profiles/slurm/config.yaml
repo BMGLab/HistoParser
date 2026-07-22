@@ -1,0 +1,27 @@
+# OPTIONAL SLURM cluster execution profile for the HistoParser workflow.
+#
+# This file is a TEMPLATE STUB ONLY. It is intentionally left commented out and
+# MUST be adapted to your cluster before use: partition/queue names, account,
+# time and memory limits, and any module loads or container settings are
+# site-specific. Running the workflow on a single machine needs only the local
+# profile (../local/config.yaml); this SLURM profile is not required.
+#
+# Once adapted, run with:
+#   snakemake -s workflow/Snakefile --workflow-profile workflow/profiles/slurm
+#
+# Requires the SLURM executor plugin: pip install snakemake-executor-plugin-slurm
+#
+# -----------------------------------------------------------------------------
+# Example (edit every value for your cluster, then uncomment):
+# -----------------------------------------------------------------------------
+# executor: slurm
+# jobs: 8                       # max number of concurrent SLURM jobs to submit
+# default-resources:
+#   slurm_partition: "REPLACE_ME_partition"
+#   slurm_account: "REPLACE_ME_account"
+#   runtime: 120                # wall time in minutes
+#   mem_mb: 8000
+#   cpus_per_task: 4
+# printshellcmds: True
+# rerun-incomplete: True
+# keep-going: True

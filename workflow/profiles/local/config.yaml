@@ -1,0 +1,14 @@
+# Snakemake local (single-machine) execution profile for the HistoParser workflow.
+#
+# Use it with:
+#   snakemake -s workflow/Snakefile --workflow-profile workflow/profiles/local
+#
+# Keys mirror the equivalent Snakemake command-line flags.
+
+cores: 4                 # run up to 4 jobs / threads in parallel
+keep-going: True         # don't abort the whole run if one stage fails; do all it can
+printshellcmds: True     # echo the exact shell command each rule runs (transparency)
+rerun-incomplete: True   # re-run any job whose outputs were left incomplete by an interruption
+
+# A cluster (SLURM) profile can be added under workflow/profiles/slurm/
+# (a template stub is already provided there).

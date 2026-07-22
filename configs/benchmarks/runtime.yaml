@@ -1,0 +1,26 @@
+# Runtime / resource benchmark
+# --------------------------------------------------------------------------
+# Wall-clock, CPU time, and peak-memory measurement of every pipeline stage that
+# actually executes on the committed data (clustering, associations, radiomics
+# nested CV, tissue-rule agreement). Stages that cannot run (WSI sampling,
+# segmentation, feature re-extraction) are recorded as not-measured, never zero.
+benchmark: runtime_resources
+description: >
+  Deterministic timing and peak-memory measurement of the executed HistoParser
+  stages via src/histoparser/evaluation/runtime.py, with warmup + repeats.
+  Only stages that run on available data are measured; blocked stages are
+  logged as not-measured with a reason.
+
+primary_metrics:
+  - wall_sec             # wall-clock seconds per stage
+  - cpu_sec              # process CPU seconds per stage
+  - peak_python_mem_mb   # peak traced Python memory per stage
+  - throughput           # units processed per second where meaningful
+
+comparators:
+  - histoparser_stages   # self-measurement; no external comparator tool
+
+inputs_required:
+  - the executed pipeline stages on committed data   # PRESENT
+
+status: runnable_on_available_data

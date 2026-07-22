@@ -1,0 +1,17 @@
+# Example data-paths override. Copy to configs/data_paths.yaml and edit for your
+# machine. Absolute paths are honoured; relative paths resolve from the repo root.
+# Nothing here is machine-specific in the committed defaults.
+
+data:
+  # Tables already present in the repository:
+  cluster_genetic: Cluster_result_analysis/cluster_genetic.csv
+  cluster_clinical: Cluster_result_analysis/cluster_mmc2.csv
+  histo_density_dir: output_density
+  captk_dir: MR/radiomic_features_CaPTk
+  radiomics_id_map: data/manifests/radiomics_id_map.tsv
+
+  # Optional inputs that are ABSENT in this checkout (see MISSING_INPUTS.md):
+  wsi_dir: /path/to/whole_slide_images          # .ndpi / .svs
+  mpp_overrides: data/manifests/mpp_overrides.tsv
+  annotations_dir: data/annotations             # expert tissue / nuclear masks
+  external_cohort_dir: null                     # e.g. TCGA-GBM WSIs for external validation

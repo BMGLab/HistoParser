@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "histoparser"
+version = "0.1.0"
+description = "Interpretable, reproducible multimodal pathology -> genomics -> MRI workflow and benchmarking codebase for HistoParser."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "BMGLab / HistoParser authors" }]
+license = { text = "UNLICENSED - see reports/audit/LICENSE_DECISION.md" }
+keywords = ["computational-pathology", "radiomics", "glioblastoma", "reproducibility", "benchmarking"]
+
+# Core dependencies needed for the downstream analysis + radiomics benchmark that
+# runs on data already present in the repository. Upstream WSI/segmentation deps
+# (openslide, histomicstk, stardist, ...) are optional extras below.
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scipy>=1.9",
+    "scikit-learn>=1.1",
+    "matplotlib>=3.6",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+stats = ["statsmodels>=0.13"]
+parquet = ["pyarrow>=10.0"]
+wsi = ["openslide-python>=1.1", "scikit-image>=0.19", "Pillow>=8.0"]
+pathology = ["histomicstk>=1.2"]
+viz = ["seaborn>=0.11", "umap-learn>=0.5"]
+dev = ["pytest>=7.0", "pytest-cov>=4.0", "ruff>=0.1", "mypy>=1.0"]
+all = ["histoparser[stats,parquet,wsi,pathology,viz,dev]"]
+
+[project.scripts]
+histoparser = "histoparser.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+histoparser = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "slow: long-running tests",
+    "requires_wsi: needs whole-slide images / openslide",
+    "requires_histomicstk: needs HistomicsTK",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+# E501: long lines are acceptable in scientific code with formulae/URLs.
+# E702: compact `a = x; b = y` grouping of paired numpy assignments is intentional.
+# B905: zip() without strict= is fine where lengths are guaranteed equal by construction.
+ignore = ["E501", "E702", "B905"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = false

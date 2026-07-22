@@ -1,0 +1,154 @@
+# HistoParser benchmarking preregistration
+# ---------------------------------------------------------------------------
+# This file freezes primary endpoints, comparisons, splits, metrics, seeds, and
+# exclusion rules BEFORE any held-out comparative test-set performance is viewed.
+# It is committed prior to running the radiomics prediction benchmark.
+# Frozen on: 2026-07-22  |  against commit: 2b4e176
+# Analyst pledge: no endpoint below was chosen after seeing comparative results.
+# ---------------------------------------------------------------------------
+
+meta:
+  study: "HistoParser: interpretable multimodal pathology->genomics->MRI workflow"
+  cohort: "UPENN-GBM (public)"
+  frozen_date: "2026-07-22"
+  frozen_against_sha: "2b4e176db886c22f5e89cb0af71b443b664ea96c"
+  positioning: >
+    HistoParser is evaluated as an integrated, interpretable, reproducible workflow.
+    Component algorithms (segmentation, feature extraction, QC) are compared at the
+    component level only. No single end-to-end "winner" score is claimed.
+
+seeds:
+  python: 20240722
+  numpy: 20240722
+  sklearn: 20240722
+  bootstrap: 12345
+  permutation: 67890
+
+global_stats:
+  alpha: 0.05
+  confidence_level: 0.95
+  fdr_method: "benjamini-hochberg"
+  bootstrap_resamples_final: 2000
+  bootstrap_resamples_smoke: 200
+  permutations_final: 1000
+  permutations_smoke: 100
+  ci_when_class_absent: "NA_with_reason"   # never report 0 for undefined CIs
+
+patient_grouping:
+  # Issue 13: PatientID column is corrupted. Primary grouping is leakage-safe.
+  primary_key: "conservative_group"   # connected components over case_id | PatientID | name_prefix
+  sensitivity_keys: ["PatientID_legacy", "case_id"]
+  rule: "All observations sharing any identifier are held out together."
+  radiomics_group_key: "SubjectID"     # unambiguous per MRI patient (18 unique)
+
+# ------------------------------------------------------------------ PRIMARY ---
+primary_endpoint:
+  name: "radiomics_cluster_prediction_LOPO"
+  description: >
+    Predict HistoParser morphology cluster from CaPTk MRI radiomics using
+    leave-one-person-out (LeaveOneGroupOut on patient) nested CV, per region.
+  target: "histology morphology cluster (from cluster_genetic.csv)"
+  primary_target_mode: "historical_target"   # transductive/exploratory, labelled
+  primary_regions: ["ET", "NC", "ED"]
+  primary_modalities: ["T1", "T2", "T1GD", "FLAIR"]
+  primary_segmentation: "automaticsegm"       # DATA-COVERAGE choice (pre-results): manual 'segm'
+                                              # covers only 6/18 subjects and lacks NC; automaticsegm
+                                              # covers all 18 subjects across ET/NC/ED and reproduces
+                                              # the 38-observation dataset. 'segm' kept as sensitivity.
+  primary_class_scheme: "4class"              # 3class (merge 1+4) is a labelled sensitivity ONLY
+  primary_metric: "balanced_accuracy"         # macro-F1 and MCC co-primary secondary
+  primary_model_family: "prespecified_low_complexity"
+  # Rationale: 38 obs / 18 patients is too small for stable nested tuning; the
+  # prespecified primary model is L2 multinomial logistic regression with fixed C,
+  # class_weight balanced. RF/SVM reported as secondary comparators.
+  patient_aggregation_rule: "mean_predicted_probability_over_patient_observations"
+
+secondary_endpoints:
+  - "macro_F1"
+  - "matthews_corrcoef"
+  - "cohen_kappa"
+  - "one_vs_rest_auroc (only when class support >= 2 in test fold)"
+
+baselines_required:
+  - "majority_class"
+  - "stratified_random"
+  - "multinomial_logistic_l2"
+  - "linear_svc_calibrated"
+  - "random_forest"
+gradient_boosting: "only_if_inner_fold_n>=30 (otherwise excluded with reason)"
+
+nested_cv:
+  outer: "LeaveOneGroupOut(groups=SubjectID)"
+  inner: "GroupKFold on training patients when feasible; else fixed low-complexity model"
+  transforms_fit_inside_train_fold_only:
+    - "constant/near-zero-variance removal"
+    - "median imputation"
+    - "standard scaling"
+    - "correlation filtering (|r|>0.95)"
+    - "supervised feature selection (if any)"
+    - "class weighting"
+  never_on_test: true
+
+target_analyses:
+  historical_target:
+    description: "Global cluster labels reused as targets; evaluation is transductive/exploratory."
+    status: "primary (labelled exploratory)"
+  inductive_target_sensitivity:
+    description: >
+      Within each outer fold: learn pathology preprocessing + clustering on training
+      patients only, align fold clusters to a stable reference via Hungarian algorithm,
+      assign held-out histology to frozen centroids, then evaluate MRI prediction.
+    status: "sensitivity"
+    note: "Document folds that cannot support stable classes."
+
+allowed_sensitivity_analyses:
+  - "3class (merge clusters 1+4) vs 4class"
+  - "PatientID_legacy vs conservative grouping"
+  - "segm vs automaticsegm"
+  - "per-region vs concatenated regions"
+  - "legacy global feature-selection (to quantify optimism) vs in-fold selection"
+  - "0.39 Ward cut vs stability-selected k for the cluster targets"
+
+exclusion_rules:
+  - "Slides without a per-slide mean-feature file are excluded (recorded)."
+  - "Radiomics features that are constant within a training fold are dropped (recorded)."
+  - "No slide/patch/feature/fold/comparator is dropped silently; all logged to failure table."
+
+# --------------------------------------------------------- CLUSTERING (histo) --
+clustering_endpoint:
+  representation_primary: "hardened HistoParser 72-feature (cluster-independent filtered)"
+  representations_compared: ["legacy_histoparser", "hardened_histoparser"]
+  # ResNet50 / UNI embeddings require WSIs+GPU: declared optional, failure recorded.
+  k_search: [2, 3, 4, 5, 6, 7, 8]
+  k_decision_rule: >
+    Choose k maximizing mean bootstrap-consensus ARI subject to silhouette within
+    0.02 of its max and no cluster < 5% of samples; ties broken by higher CH index.
+    The historical 4-cluster / 0.39-cut solution is reported as a sensitivity.
+  stability_metrics: ["silhouette", "calinski_harabasz", "davies_bouldin",
+                      "bootstrap_consensus_ARI", "jaccard_cluster_stability"]
+  linkage: "ward"; distance: "euclidean"
+
+# -------------------------------------------------------------- ASSOCIATIONS --
+association_endpoint:
+  unit: "patient (aggregate slides to patient by majority cluster; sensitivity at slide level)"
+  test_sparse: "fisher_exact (2x2) / freeman_halton monte-carlo (RxC)"
+  monte_carlo_resamples: 10000
+  effect_size: ["cramers_v", "odds_ratio (2x2)"]
+  multiplicity: "BH-FDR within family {genomic}, {clinical} separately"
+  prespecified_hypotheses: ["chr10_del", "PIK3CA", "TP53"]
+  negative_controls: ["sex", "a_random_permuted_label"]
+  report: "ALL tested variables, not only significant ones"
+
+comparators:
+  note: "component-matched only; not a single leaderboard"
+  tissue_qc: ["legacy_RGB", "hardened_otsu_hsv", "histoqc(optional)", "tiatoolbox(optional)"]
+  segmentation: ["histomicstk_kofahi(canonical)", "stardist(optional)", "hovernet(optional)"]
+  handcrafted_features: ["histoparser_histomicstk", "cellprofiler(optional)", "qupath(optional)"]
+  wsi_representation: ["histoparser_interpretable", "resnet50_imagenet(optional)"]
+  mri_radiomics: ["captk(imported,primary)", "pyradiomics(optional)"]
+
+reporting_integrity:
+  - "Machine-readable metrics files are the source of truth for all manuscript numbers."
+  - "Agreement with another automated method is never reported as accuracy."
+  - "Cluster-derived labels are never used to select features that then 'validate' the clusters."
+  - "Every reported number in RESULTS_FROM_CODE.md must resolve to a source JSON/TSV key."

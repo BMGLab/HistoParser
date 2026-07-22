@@ -1,0 +1,36 @@
+artifact	role	n_files	total_bytes	total_mb	sha256_head	tracked	committable
+slides/**	wsi_patch_png	720	1249277180	1249.28	(tree)	yes	no (regenerable/large; keep manifests only)
+output_density/**	histo_features_density	776	164255964	164.26	(tree)	yes	no (regenerable/large; keep manifests only)
+output/**	histo_features_normal	426	88123942	88.12	(tree)	yes	no (regenerable/large; keep manifests only)
+MR/radiomic_features_CaPTk/**	mri_radiomics_captk	67	35825957	35.83	(tree)	yes	no (regenerable/large; keep manifests only)
+.gitignore	other	1	28	0.0	a0c432c9eae5ec03	yes	yes
+Cluster_result_analysis/cluster_analysis_results.txt	other	1	4052	0.0041	207eb5f2348ff450	yes	yes
+Cluster_result_analysis/cluster_and_clinical_analysis.py	legacy_script	1	5344	0.0053	044141addb564cb9	yes	yes
+Cluster_result_analysis/cluster_and_genetic_analysis.py	legacy_script	1	5457	0.0055	ecdc5ed78e502770	yes	yes
+Cluster_result_analysis/cluster_genetic.csv	table	1	15681	0.0157	937f05d5acc8dc18	yes	yes
+Cluster_result_analysis/cluster_genetic_analysis_results.txt	other	1	9490	0.0095	2559c6470c2fe3c4	yes	yes
+Cluster_result_analysis/cluster_mmc2.csv	table	1	22379	0.0224	d060eaf8c76154c9	yes	yes
+Clustering/clustering_selected_features.py	legacy_script	1	14745	0.0147	3447a8f06d444312	yes	yes
+Feature_Extraction/feature_extraction_density.py	legacy_script	1	10078	0.0101	dd6da6020e221fd8	yes	yes
+Feature_Extraction/feature_extraction_normal.py	legacy_script	1	7774	0.0078	62c983742117327b	yes	yes
+Feature_Extraction/mean_features.py	legacy_script	1	2252	0.0023	a206a1a8059b051b	yes	yes
+Feature_selection/feature_selection.py	legacy_script	1	4825	0.0048	e04c457dec96ab1b	yes	yes
+HistoandMR/all_density_mean_features.csv	table	1	52794	0.0528	30a129e1df2e6311	yes	yes
+HistoandMR/all_features.py	legacy_script	1	2899	0.0029	8634511f174cd34f	yes	yes
+HistoandMR/cleaned_subjects_data.csv	table	1	507996	0.508	e19195ff460200e9	yes	yes
+HistoandMR/mr_and_histo.csv	table	1	533745	0.5337	075ebd00696b2334	yes	yes
+MR/.DS_Store	other	1	6148	0.0061	912566b494f58250	yes	yes
+MR/cleaned_subjects_data.csv	table	1	507996	0.508	e19195ff460200e9	yes	yes
+MR/fe_params_UPENN-GBM_CaPTk.csv	table	1	3890	0.0039	5d45a592e366413d	yes	yes
+MR/feature_selection.py	legacy_script	1	4954	0.005	53f1b207468e07e6	yes	yes
+MR/merged_subjects_data.csv	table	1	1604396	1.6044	67bb6c795948930f	yes	yes
+MR/missing_values_count.csv	table	1	468123	0.4681	ea01c759a8a1e916	yes	yes
+MR/mr_feature_list.py	legacy_script	1	3865	0.0039	706034d2a7654a9f	yes	yes
+Outputspdf/dendrogram.pdf	figure	1	18342	0.0183	fb32e41d55701225	yes	yes
+Outputspdf/heatmap.pdf	figure	1	68041	0.068	ea4c6e09f91c9e6d	yes	yes
+Outputspdf/histopathology_feature_importance.png	figure	1	777443	0.7774	1b34fc5e1fa1a20d	yes	yes
+Outputspdf/pca_visualization.pdf	figure	1	32015	0.032	afc0bebc6d854132	yes	yes
+Outputspdf/umap_visualization.pdf	figure	1	30634	0.0306	7da9dc4bb5da4b0b	yes	yes
+README.md	other	1	5971	0.006	e852de79aaa312bc	yes	yes
+Sampling/sampling.py	legacy_script	1	3524	0.0035	142596119c3bfd5e	yes	yes
+requirements.txt	other	1	192	0.0002	33c7a312cacd48f9	yes	yes

@@ -1,0 +1,36 @@
+# Handcrafted feature-extraction benchmark
+# --------------------------------------------------------------------------
+# The HistoParser/HistomicsTK handcrafted features are ALREADY extracted and
+# committed under output_density/, so every downstream analysis that consumes
+# them runs today. RE-extraction (and cross-tool comparison against CellProfiler
+# / QuPath features) is blocked: it needs the WSIs + a HistomicsTK environment.
+benchmark: handcrafted_features
+description: >
+  Handcrafted morphological/intensity/texture features from segmented nuclei.
+  Downstream use of the committed feature tables is fully runnable; re-extraction
+  and cross-tool agreement (HistoParser vs CellProfiler vs QuPath) are blocked
+  on the WSIs and a HistomicsTK environment.
+
+primary_metrics:
+  - intraclass_correlation   # ICC across tools on matched objects (re-extraction only)
+  - concordance_correlation  # CCC per feature across tools
+  - spearman_rho             # rank agreement per feature
+  - feature_completeness     # fraction of slides with a complete feature vector
+
+comparators:
+  - histoparser_histomicstk  # primary; features already extracted (downstream runs)
+  - cellprofiler             # optional; failure record if unavailable
+  - qupath                   # optional; failure record if unavailable
+
+inputs_required:
+  - extracted per-slide feature tables in output_density/   # PRESENT (downstream runs)
+  - whole-slide images / native-resolution patches           # ABSENT (re-extraction)
+  - HistomicsTK + OpenSlide environment                       # ABSENT (re-extraction)
+
+status: runnable_on_available_data   # downstream consumption of committed features
+reextraction: blocked_missing_input   # recomputing features from WSIs
+blocking_reason: >
+  The committed feature tables (output_density/) let clustering/associations/
+  radiomics run without recomputation. Re-extracting features from source, and
+  comparing them against CellProfiler/QuPath, needs the WSIs and a HistomicsTK
+  install -- both absent. Cross-tool adapters return failure records.

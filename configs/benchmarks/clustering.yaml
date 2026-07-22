@@ -1,0 +1,30 @@
+# Histopathology clustering benchmark
+# --------------------------------------------------------------------------
+# Fully runnable on committed data: the extracted per-slide features
+# (output_density/) plus cluster_genetic.csv drive cluster-independent feature
+# filtering, k-selection with stability, and the 4-cluster reproduction. The
+# optional ResNet50/deep representation baseline is a failure record (no WSIs/GPU).
+benchmark: histopathology_clustering
+description: >
+  Unsupervised morphology clustering of slides from handcrafted HistoParser
+  features, with stability-based k-selection (Ward/Euclidean) and comparison of
+  the legacy vs hardened feature representations. Historical 4-cluster / 0.39-cut
+  solution reported as a sensitivity.
+
+primary_metrics:
+  - silhouette
+  - calinski_harabasz
+  - davies_bouldin
+  - adjusted_rand_index      # bootstrap-consensus ARI (cluster stability)
+  - consensus                # bootstrap consensus matrix / co-assignment
+
+comparators:
+  - legacy_histoparser       # legacy feature representation
+  - hardened_histoparser     # hardened, cluster-independent filtered representation
+  - resnet50_imagenet        # optional deep baseline; failure record (no WSIs/GPU)
+
+inputs_required:
+  - extracted per-slide feature tables in output_density/   # PRESENT
+  - Cluster_result_analysis/cluster_genetic.csv              # PRESENT
+
+status: runnable_on_available_data

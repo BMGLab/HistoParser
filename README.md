@@ -1,177 +1,144 @@
-# HistoPath: Histopathology Image Analysis and Clustering
+# HistoParser: interpretable, reproducible multimodal pathology → genomics → MRI workflow
 
-HistoPath is a comprehensive toolkit for analyzing histopathology images by extracting quantitative features, performing feature selection, and clustering patient samples based on tissue characteristics. The project uses various machine learning techniques to identify patterns and relationships in histopathology data.
+HistoParser is an open, interpretable workflow that derives quantitative pathology
+phenotypes from H&E whole-slide images, tests their biological relevance against
+genomic/clinical variables, and evaluates whether those phenotypes can be inferred
+non-invasively from MRI radiomics — all with **patient-aware validation** and
+**transparent reproducibility**. It is positioned as a *workflow integration*
+contribution, not a claim to out-perform any single segmentation or feature tool;
+specialized tools are compared at the component level.
 
-## Project Overview
+> **Note on the name.** This repository is `HistoParser`. Earlier documentation and
+> clone instructions referred to "HistoPath"; that was a naming inconsistency and is
+> corrected here (audit issue 1). Historical scripts are preserved unchanged.
 
-The goal of this project is to analyze histopathology images through a pipeline that includes:
-1. Sampling tissue patches from whole slide images
-2. Extracting morphological and textural features from these patches
-3. Aggregating features across multiple patches per patient
-4. Selecting the most discriminative features
-5. Clustering patients based on selected features
-6. Visualizing and analyzing the clustering results
-7. Integrating with MRI radiomics features
+## What this repository contains
 
-## Requirements
+* **Legacy research scripts** (preserved, unchanged) under `Sampling/`,
+  `Feature_Extraction/`, `Feature_selection/`, `Clustering/`, `MR/`, `HistoandMR/`,
+  `Cluster_result_analysis/`.
+* **A modern package** `src/histoparser/` implementing two named modes:
+  * `legacy_reproduction` — reproduces the original choices (circular selection,
+    0.39 Ward cut) with limitations labelled;
+  * `hardened_primary` — leakage-resistant, deterministic, patient-aware analysis
+    used for the primary benchmark.
+* **A benchmarking layer** (`benchmarks/`), a **Snakemake workflow** (`workflow/`),
+  **tests** (`tests/`), and **audit + manuscript reports** (`reports/`).
 
-The following Python libraries are required to run this project:
-
-```
-numpy>=1.20.0
-pandas>=1.3.0
-scikit-learn>=0.24.0
-scikit-image>=0.18.0
-matplotlib>=3.4.0
-seaborn>=0.11.0
-openslide-python>=1.1.0
-histomicstk>=1.0.0
-umap-learn>=0.5.0
-scipy>=1.7.0
-Pillow>=8.0.0
-```
+The full audit of the codebase and data — including twelve confirmed issues and a
+**critical patient-identifier corruption** (issue 13) — is in
+[`reports/audit/REPOSITORY_AUDIT.md`](reports/audit/REPOSITORY_AUDIT.md).
 
 ## Installation
 
-1. Clone the repository:
-```
-git clone https://github.com/BMGLab/HistoPath.git
-cd HistoPath
-```
-
-2. Install the required packages:
-```
-pip install -r requirements.txt
+```bash
+git clone https://github.com/BMGLab/HistoParser.git
+cd HistoParser
+pip install -e ".[dev,stats,parquet]"        # core analysis + tests
+# OR, with conda:
+conda env create -f environment.yml && conda activate histoparser
 ```
 
-3. Install OpenSlide for whole slide image processing:
-   - For macOS: `brew install openslide`
-   - For Ubuntu: `sudo apt-get install openslide-tools`
+The core analysis (clustering, associations, radiomics LOPO) needs only the
+scientific-Python stack. Whole-slide-image stages additionally need OpenSlide
+(`sudo apt-get install openslide-tools` / `brew install openslide`) and HistomicsTK
+(`pip install histoparser[wsi] && pip install histomicstk`). If OpenSlide's system
+library is missing you get a clear, actionable error rather than a cryptic import
+failure.
 
-4. Install HistomicsTK:
-   
-   HistomicsTK requires a specific installation procedure due to its dependencies:
+## Data placement
 
-   ```bash
-   # Create a conda environment (recommended)
-   conda create -n histopath python=3.8
-   conda activate histopath
-   
-   # Install HistomicsTK
-   pip install histomicstk
-   
-   # If issues occur with dependencies, install them individually:
-   pip install large_image
-   pip install girder-client
-   ```
+Only small, redistributable tables, manifests, and (historically) pre-extracted
+patch features live in git. You provide the rest locally and point a config at them:
 
-   For more detailed installation instructions and troubleshooting, see the [HistomicsTK documentation](https://github.com/DigitalSlideArchive/HistomicsTK).
+| Input | Present in repo? | Where to put it |
+|---|---|---|
+| Cluster + genomics/clinical tables | ✅ `Cluster_result_analysis/*.csv` | — |
+| Per-slide histology features (72) | ✅ `output_density/` | — |
+| CaPTk MRI radiomics CSVs | ✅ `MR/radiomic_features_CaPTk/` | — |
+| Whole-slide images (`.ndpi`/`.svs`) | ❌ | set `data.wsi_dir` in a config |
+| Expert tissue/nuclear annotations | ❌ | `data/annotations/` (see its README) |
+| Raw MRI volumes/masks | ❌ | optional; CaPTk CSVs are the primary source |
 
-## Project Structure
+See [`reports/audit/MISSING_INPUTS.md`](reports/audit/MISSING_INPUTS.md) for the
+exact consequence of each missing input.
 
-The project is organized into several modules, each handling a specific step in the analysis pipeline:
+## 10-minute smoke example (no WSIs, no large data)
 
-```
-HistoPath/
-│
-├── Sampling/                # Extract tissue patches from whole slide images
-│   └── sampling.py
-│
-├── Feature_Extraction/      # Extract and aggregate features from images
-│   ├── feature_extraction_density.py
-│   └── mean_features.py
-│
-├── Feature_selection/       # Select most discriminative features
-│   └── feature_selection.py
-│
-├── Clustering/              # Cluster samples based on selected features
-│   └── clustering_selected_features.py
-│
-├── MR/                      # MRI radiomic features processing
-│   └── mr_feature_list.py
-│
-├── HistoandMR/              # Integration of histopathology and MRI features
-│   └── all_features.py
-│
-├── Cluster_result_analysis/ # Analyze clustering results
-│
-├── Outputspdf/              # Output visualizations and results
-│
-└── README.md
+```bash
+make smoke
+# equivalently:
+histoparser benchmark --config configs/smoke.yaml   # tiny resample counts
+histoparser report    --config configs/smoke.yaml
+python -c "from histoparser.plotting.figures import build_all_figures; build_all_figures()"
 ```
 
-## Execution Order
+This runs the whole chain — cohort flow → clustering (with stability) →
+patient-aware associations → tissue-rule agreement → radiomics LOPO nested CV →
+figures → manuscript reports — on the data already in the repo, in a few minutes.
 
-The modules should be executed in the following sequence:
+## Full real-data example
 
-1. **Tissue Sampling**:
-   ```
-   python Sampling/sampling.py
-   ```
-   This extracts tissue patches from whole slide images and saves them to the `slides/` directory.
+```bash
+# 1. (optional) place WSIs and set data.wsi_dir in a copy of configs/data_paths.example.yaml
+# 2. run the complete hardened benchmark (one documented command):
+make benchmark CONFIG=configs/hardened_primary.yaml
+make figures
+make report
+# or, via the resumable workflow engine:
+snakemake -s workflow/Snakefile --cores 4 --config CONFIG=configs/hardened_primary.yaml
+```
 
-2. **Feature Extraction**:
-   ```
-   python Feature_Extraction/feature_extraction_density.py
-   ```
-   This processes the tissue patches, extracts features, and saves them to the `output_density/` directory.
+### CLI
 
-3. **Feature Aggregation**:
-   ```
-   python Feature_Extraction/mean_features.py
-   ```
-   This aggregates features across multiple patches and creates a combined feature file.
+```bash
+histoparser audit                                  # regenerate data-derived audit tables
+histoparser cluster         --config <cfg>         # morphology clustering + stability
+histoparser associate       --config <cfg>         # patient-aware genomic/clinical tests
+histoparser model-radiomics --config <cfg>         # MRI -> cluster LOPO nested CV
+histoparser tissue          --config <cfg>         # tissue-rule agreement on real patches
+histoparser benchmark       --config <cfg>         # all stages
+histoparser report          --config <cfg>         # manuscript reports from metrics
+```
 
-4. **Feature Selection**:
-   ```
-   python Feature_selection/feature_selection.py
-   ```
-   This selects the most discriminative features using multiple methods and saves them to `selected_features.csv`.
+## Expected outputs
 
-5. **Clustering and Visualization**:
-   ```
-   python Clustering/clustering_selected_features.py
-   ```
-   This performs hierarchical clustering on the selected features and generates visualizations.
+* `reports/metrics/*.json` — tidy machine-readable metrics (the **source of truth**).
+* `reports/tables/*.tsv` — cohort flow, feature dictionary, associations, radiomics
+  performance/selection-frequency, tissue agreement, comparator status, failures.
+* `reports/figures/*.{pdf,svg,png}` — colourblind-safe publication figures.
+* `reports/manuscript/` — `METHODS_FROM_CODE.md`, `RESULTS_FROM_CODE.md` (every
+  number annotated with its source key), `FINAL_RUN_SUMMARY.json`, and prose docs.
+* `reports/audit/` — the repository/data/ID/claims audit.
 
-6. **MRI Feature Processing**:
-   ```
-   python MR/mr_feature_list.py
-   ```
-   This processes MRI radiomic features from CaPTk output files.
+## Testing
 
-7. **Histopathology-MRI Integration**:
-   ```
-   python HistoandMR/all_features.py
-   ```
-   This integrates histopathology features with MRI features for multimodal analysis.
+```bash
+make test         # unit + integration; uses synthetic fixtures, no large data
+make lint
+```
 
-## Dataset
+Tests specifically target leakage, patient grouping, global-scaling, aggregation,
+metric aggregation, cluster alignment, sampling determinism, a **label-shuffle
+regression** (shuffling labels must collapse predictive performance to chance), and
+a **results-provenance** check (every reported number resolves to a source key).
 
-The toolkit is designed to work with standard histopathology whole slide images (WSIs) in formats supported by OpenSlide (e.g., `.svs`, `.ndpi`, `.tiff`). Sample images are not included in the repository due to size constraints.
+## Key limitations (read before citing any number)
 
-## Output Files
-
-The project generates various output files:
-- Extracted image patches in PNG format
-- Feature CSV files for each image and patient
-- Combined feature matrices
-- Selected feature lists
-- Clustering visualizations (dendrogram, PCA, UMAP plots)
-- Heatmaps of feature patterns
-- Statistical analysis of discriminative features
+* **Patient identity is ambiguous** (issue 13): `PatientID` disagrees with the
+  sample-embedded identity in 59/69 rows, giving 34 vs 25 patients. Grouping is
+  configurable; the hardened default is a leakage-safe conservative grouping, and
+  the legacy grouping is reported as a sensitivity. *Author confirmation required.*
+* **WSIs, MPP metadata, ground-truth annotations, and segmentation comparators are
+  absent** here, so tissue/segmentation/feature-robustness claims are limited to
+  method **agreement** (never accuracy) and the upstream stages are executable but
+  not executed. See `reports/audit/MISSING_INPUTS.md`.
+* The MRI→cluster task uses **38 observations from 18 patients**, 14 of whom carry
+  slides with *different* clusters — the target is genuinely heterogeneous, so
+  results are reported cautiously with CIs and permutation nulls.
+* **No license** is set; see `reports/audit/LICENSE_DECISION.md` (authors must choose).
 
 ## Acknowledgements
 
-This project makes use of several open-source libraries and tools that deserve acknowledgement:
-
-- [HistomicsTK](https://github.com/DigitalSlideArchive/HistomicsTK) for histopathology image analysis
-- [OpenSlide](https://openslide.org/) for reading whole slide image formats
-- [scikit-learn](https://scikit-learn.org/) for machine learning and feature selection algorithms
-- [UMAP](https://umap-learn.readthedocs.io/) for dimensionality reduction
-- [CaPTk](https://www.med.upenn.edu/cbica/captk/) (Cancer Imaging Phenomics Toolkit) for MRI feature extraction
-- [pandas](https://pandas.pydata.org/) and [NumPy](https://numpy.org/) for data manipulation
-- [Matplotlib](https://matplotlib.org/) and [seaborn](https://seaborn.pydata.org/) for visualization
-
-Special thanks to the developers and contributors of these libraries for making this research possible.
-
+HistomicsTK, OpenSlide, scikit-learn, SciPy, pandas/NumPy, matplotlib, CaPTk, and the
+public UPENN-GBM cohort. See `reports/manuscript/CITATIONS_TO_ADD.bib`.
