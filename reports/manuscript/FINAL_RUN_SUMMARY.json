@@ -93,13 +93,13 @@
         "8": 1.6325770846073442
       },
       "consensus_ari": {
-        "2": 0.27647035390009367,
-        "3": 0.3152158012820947,
-        "4": 0.4048825971510871,
-        "5": 0.39469066294010613,
-        "6": 0.4245593776200429,
-        "7": 0.46681615632756457,
-        "8": 0.4720323023972558
+        "2": 0.2583551411420977,
+        "3": 0.301955781818155,
+        "4": 0.36945582764092205,
+        "5": 0.4239722971032542,
+        "6": 0.4448616878396375,
+        "7": 0.4590017990212303,
+        "8": 0.46430730365689077
       },
       "min_cluster_fraction": {
         "2": 0.30434782608695654,
@@ -140,15 +140,15 @@
         "variation_of_information": 2.0375537515662683
       },
       "jaccard_stability": {
-        "1": 0.45968771968771965,
-        "2": 0.25437913393173184,
-        "3": 0.3711606437041219,
-        "4": 0.4266124099212334,
-        "5": 0.4628670210365257,
-        "6": 0.42815918286506527
+        "1": 0.4830719114047287,
+        "2": 0.27311925942788606,
+        "3": 0.38592635613317766,
+        "4": 0.4558182061746303,
+        "5": 0.48147423042643633,
+        "6": 0.3816599552408376
       },
-      "membership_confidence_mean": 0.7278741517822939,
-      "membership_entropy_mean": 0.9993149666344513
+      "membership_confidence_mean": 0.7128498305129113,
+      "membership_entropy_mean": 1.1372610199967352
     },
     "k4_sensitivity": {
       "internal": {
@@ -232,14 +232,14 @@
     "prespecified": [
       {
         "variable": "TP53",
-        "raw_p": 0.3652694610778443,
-        "bh_q": 0.93937125748503,
+        "raw_p": 0.3743251349730054,
+        "bh_q": 0.9564337132573485,
         "cramers_v": 0.5567764362830022
       },
       {
         "variable": "PIK3CA",
-        "raw_p": 0.500998003992016,
-        "bh_q": 0.93937125748503,
+        "raw_p": 0.5100979804039192,
+        "bh_q": 0.9564337132573485,
         "cramers_v": 0.7071067811865476
       },
       {
@@ -252,12 +252,12 @@
     "note": "Full table at reports/tables/associations_full.tsv; all tested vars included."
   },
   "tissue": {
-    "n_patches": 30,
-    "n_ok": 30,
-    "mean_legacy_tissue_fraction": 0.3507490793863932,
-    "mean_otsu_tissue_fraction": 0.405095895131429,
-    "mean_dice_legacy_vs_otsu": 0.7031926501307392,
-    "mean_iou_legacy_vs_otsu": 0.5528964684677743,
+    "n_patches": 200,
+    "n_ok": 200,
+    "mean_legacy_tissue_fraction": 0.36460017204284667,
+    "mean_otsu_tissue_fraction": 0.49049795150756836,
+    "mean_dice_legacy_vs_otsu": 0.6823108020441485,
+    "mean_iou_legacy_vs_otsu": 0.5442903028117542,
     "interpretation": "AGREEMENT only; no expert tissue annotation available for accuracy."
   },
   "radiomics": {
@@ -304,45 +304,111 @@
       "subjects_fully_missing_mri": []
     },
     "regions": [
-      "ET"
+      "ET",
+      "NC",
+      "ED"
     ],
-    "k_features": 10,
+    "k_features": 15,
     "primary_model": "logreg_l2",
     "primary_metric": "balanced_accuracy",
     "permutation": [
       {
         "metric": "balanced_accuracy",
         "model": "logreg_l2",
-        "observed": 0.246978021978022,
-        "n_perm": 50,
-        "perm_p_value": 0.37254901960784315,
-        "null_mean": 0.21600732600732597,
-        "null_p95": 0.3561355311355311,
+        "observed": 0.34358974358974365,
+        "n_perm": 1000,
+        "perm_p_value": 0.1258741258741259,
+        "null_mean": 0.24175897435897434,
+        "null_p95": 0.3958562271062271,
         "region": "ET"
+      },
+      {
+        "metric": "balanced_accuracy",
+        "model": "logreg_l2",
+        "observed": 0.12417582417582418,
+        "n_perm": 1000,
+        "perm_p_value": 0.9090909090909091,
+        "null_mean": 0.24115567765567766,
+        "null_p95": 0.4097435897435897,
+        "region": "NC"
+      },
+      {
+        "metric": "balanced_accuracy",
+        "model": "logreg_l2",
+        "observed": 0.26382783882783883,
+        "n_perm": 1000,
+        "perm_p_value": 0.3386613386613387,
+        "null_mean": 0.23631373626373625,
+        "null_p95": 0.3961630036630036,
+        "region": "ED"
       }
     ],
     "primary_ci": [
       {
         "metric": "balanced_accuracy",
         "level": "observation",
-        "point": 0.246978021978022,
+        "point": 0.34358974358974365,
         "ci": [
-          0.13071581196581195,
-          0.3619127747252747
+          0.190203373015873,
+          0.5138914884135473
         ],
-        "n_boot_valid": 100,
+        "n_boot_valid": 2000,
         "region": "ET"
       },
       {
         "metric": "balanced_accuracy",
         "level": "patient",
-        "point": 0.37777777777777777,
+        "point": 0.41111111111111115,
         "ci": [
-          0.10805555555555556,
-          0.6493803418803418
+          0.1587012987012987,
+          0.7172186147186144
         ],
-        "n_boot_valid": 100,
+        "n_boot_valid": 2000,
         "region": "ET"
+      },
+      {
+        "metric": "balanced_accuracy",
+        "level": "observation",
+        "point": 0.12417582417582418,
+        "ci": [
+          0.03124713827838828,
+          0.25
+        ],
+        "n_boot_valid": 2000,
+        "region": "NC"
+      },
+      {
+        "metric": "balanced_accuracy",
+        "level": "patient",
+        "point": 0.13333333333333333,
+        "ci": [
+          0.0,
+          0.30955086580086566
+        ],
+        "n_boot_valid": 2000,
+        "region": "NC"
+      },
+      {
+        "metric": "balanced_accuracy",
+        "level": "observation",
+        "point": 0.26382783882783883,
+        "ci": [
+          0.13125,
+          0.41188112745098027
+        ],
+        "n_boot_valid": 2000,
+        "region": "ED"
+      },
+      {
+        "metric": "balanced_accuracy",
+        "level": "patient",
+        "point": 0.24444444444444446,
+        "ci": [
+          0.03333333333333333,
+          0.5192803030303028
+        ],
+        "n_boot_valid": 2000,
+        "region": "ED"
       }
     ],
     "confusions": {
@@ -425,26 +491,26 @@
           [
             2,
             0,
-            1,
-            2
-          ],
-          [
-            1,
-            5,
-            5,
+            0,
             3
           ],
           [
-            6,
             1,
+            7,
             3,
             3
           ],
           [
+            7,
             0,
-            2,
             4,
-            0
+            2
+          ],
+          [
+            1,
+            3,
+            1,
+            1
           ]
         ]
       },
@@ -458,8 +524,8 @@
         "observation": [
           [
             0,
-            2,
-            3,
+            1,
+            4,
             0
           ],
           [
@@ -476,8 +542,8 @@
           ],
           [
             0,
-            2,
-            4,
+            3,
+            3,
             0
           ]
         ]
@@ -498,15 +564,15 @@
           ],
           [
             0,
-            11,
-            3,
-            0
+            9,
+            4,
+            1
           ],
           [
             3,
-            4,
-            6,
-            0
+            2,
+            7,
+            1
           ],
           [
             0,
@@ -515,26 +581,388 @@
             0
           ]
         ]
+      },
+      "NC:majority": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            4,
+            0
+          ],
+          [
+            0,
+            13,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0
+          ]
+        ]
+      },
+      "NC:stratified": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            10
+          ],
+          [
+            0,
+            1,
+            4,
+            1
+          ]
+        ]
+      },
+      "NC:logreg_l2": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            1,
+            0,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            6,
+            4
+          ],
+          [
+            4,
+            0,
+            2,
+            7
+          ],
+          [
+            2,
+            2,
+            2,
+            0
+          ]
+        ]
+      },
+      "NC:linear_svc_calibrated": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            0,
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            6,
+            5,
+            1
+          ],
+          [
+            0,
+            7,
+            5,
+            1
+          ],
+          [
+            0,
+            1,
+            5,
+            0
+          ]
+        ]
+      },
+      "NC:random_forest": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            0,
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            4,
+            8,
+            0
+          ],
+          [
+            1,
+            3,
+            8,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ]
+        ]
+      },
+      "ED:majority": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            4,
+            0
+          ],
+          [
+            0,
+            13,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0
+          ]
+        ]
+      },
+      "ED:stratified": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            10
+          ],
+          [
+            0,
+            1,
+            4,
+            1
+          ]
+        ]
+      },
+      "ED:logreg_l2": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            1,
+            1,
+            2,
+            1
+          ],
+          [
+            2,
+            3,
+            6,
+            3
+          ],
+          [
+            1,
+            6,
+            4,
+            2
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ]
+        ]
+      },
+      "ED:linear_svc_calibrated": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            1,
+            7,
+            6,
+            0
+          ],
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            0,
+            4,
+            2,
+            0
+          ]
+        ]
+      },
+      "ED:random_forest": {
+        "classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observation": [
+          [
+            1,
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            5,
+            6,
+            1
+          ],
+          [
+            1,
+            8,
+            3,
+            1
+          ],
+          [
+            0,
+            5,
+            1,
+            0
+          ]
+        ]
       }
     },
     "class_scheme_sensitivity": {
       "ET": {
-        "4class": 0.246978021978022,
-        "3class_merge_1_4": 0.5168165168165167,
+        "4class": 0.34358974358974365,
+        "3class_merge_1_4": 0.6012321012321012,
+        "note": "3-class merge is exploratory/performance-driven, not biologically validated."
+      },
+      "NC": {
+        "4class": 0.12417582417582418,
+        "3class_merge_1_4": 0.29154179154179155,
+        "note": "3-class merge is exploratory/performance-driven, not biologically validated."
+      },
+      "ED": {
+        "4class": 0.26382783882783883,
+        "3class_merge_1_4": 0.2584082584082584,
         "note": "3-class merge is exploratory/performance-driven, not biologically validated."
       }
     },
     "inductive_target": {
       "ET": {
-        "inductive_metric": 0.39423076923076916,
-        "historical_metric": 0.246978021978022,
+        "inductive_metric": 0.3019230769230769,
+        "historical_metric": 0.34358974358974365,
+        "feasible_folds_ge3_classes": 18,
+        "n_folds": 18
+      },
+      "NC": {
+        "inductive_metric": 0.30470085470085473,
+        "historical_metric": 0.12417582417582418,
+        "feasible_folds_ge3_classes": 18,
+        "n_folds": 18
+      },
+      "ED": {
+        "inductive_metric": 0.4566239316239316,
+        "historical_metric": 0.26382783882783883,
         "feasible_folds_ge3_classes": 18,
         "n_folds": 18
       }
     },
     "legacy_cleaned_comparison": {
-      "ET": 0.246978021978022,
-      "ED": 0.28305860805860805,
+      "ET": 0.34358974358974365,
+      "ED": 0.26382783882783883,
       "note": "Legacy cleaned data lacks NC region entirely; ET+ED only."
     }
   },
@@ -542,46 +970,46 @@
     "timings": [
       {
         "stage": "cohort",
-        "wall_sec": 0.5958,
-        "cpu_sec": 0.5958,
-        "peak_python_mem_mb": 6.735
+        "wall_sec": 0.6486,
+        "cpu_sec": 0.6485,
+        "peak_python_mem_mb": 6.736
       },
       {
         "stage": "clustering",
-        "wall_sec": 14.4146,
-        "cpu_sec": 14.493,
-        "peak_python_mem_mb": 10.37
+        "wall_sec": 85.0907,
+        "cpu_sec": 85.1516,
+        "peak_python_mem_mb": 10.258
       },
       {
         "stage": "associations",
-        "wall_sec": 82.2458,
-        "cpu_sec": 82.2413,
+        "wall_sec": 863.9523,
+        "cpu_sec": 863.8421,
         "peak_python_mem_mb": 0.834
       },
       {
         "stage": "tissue",
-        "wall_sec": 6.8346,
-        "cpu_sec": 6.834,
-        "peak_python_mem_mb": 77.65
+        "wall_sec": 49.7366,
+        "cpu_sec": 49.7349,
+        "peak_python_mem_mb": 77.797
       },
       {
         "stage": "radiomics",
-        "wall_sec": 186.186,
-        "cpu_sec": 484.6541,
-        "peak_python_mem_mb": 14.501
+        "wall_sec": 7123.3098,
+        "cpu_sec": 23342.2119,
+        "peak_python_mem_mb": 14.646
       }
     ],
     "hardware": {
       "platform": "Linux-6.18.5-x86_64-with-glibc2.39",
       "processor": "x86_64",
       "cpu_count": 4,
-      "max_rss_kb_self": 217240,
+      "max_rss_kb_self": 217136,
       "total_ram_gb": 16.86,
       "gpu": "none-detected"
     }
   },
   "run_summary": {
-    "mode": "smoke",
+    "mode": "hardened_primary",
     "stages_run": [
       "cohort",
       "clustering",
@@ -593,33 +1021,33 @@
     "timings": [
       {
         "stage": "cohort",
-        "wall_sec": 0.5958,
-        "cpu_sec": 0.5958,
-        "peak_python_mem_mb": 6.735
+        "wall_sec": 0.6486,
+        "cpu_sec": 0.6485,
+        "peak_python_mem_mb": 6.736
       },
       {
         "stage": "clustering",
-        "wall_sec": 14.4146,
-        "cpu_sec": 14.493,
-        "peak_python_mem_mb": 10.37
+        "wall_sec": 85.0907,
+        "cpu_sec": 85.1516,
+        "peak_python_mem_mb": 10.258
       },
       {
         "stage": "associations",
-        "wall_sec": 82.2458,
-        "cpu_sec": 82.2413,
+        "wall_sec": 863.9523,
+        "cpu_sec": 863.8421,
         "peak_python_mem_mb": 0.834
       },
       {
         "stage": "tissue",
-        "wall_sec": 6.8346,
-        "cpu_sec": 6.834,
-        "peak_python_mem_mb": 77.65
+        "wall_sec": 49.7366,
+        "cpu_sec": 49.7349,
+        "peak_python_mem_mb": 77.797
       },
       {
         "stage": "radiomics",
-        "wall_sec": 186.186,
-        "cpu_sec": 484.6541,
-        "peak_python_mem_mb": 14.501
+        "wall_sec": 7123.3098,
+        "cpu_sec": 23342.2119,
+        "peak_python_mem_mb": 14.646
       }
     ]
   }

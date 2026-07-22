@@ -1,0 +1,26 @@
+{
+  "n_tests_total": 56,
+  "n_significant_raw": 2,
+  "n_significant_fdr": 0,
+  "prespecified": [
+    {
+      "variable": "TP53",
+      "raw_p": 0.3743251349730054,
+      "bh_q": 0.9564337132573485,
+      "cramers_v": 0.5567764362830022
+    },
+    {
+      "variable": "PIK3CA",
+      "raw_p": 0.5100979804039192,
+      "bh_q": 0.9564337132573485,
+      "cramers_v": 0.7071067811865476
+    },
+    {
+      "variable": "chr10_del",
+      "raw_p": 1.0,
+      "bh_q": 1.0,
+      "cramers_v": 0.0
+    }
+  ],
+  "note": "Full table at reports/tables/associations_full.tsv; all tested vars included."
+}

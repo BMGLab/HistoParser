@@ -1,0 +1,706 @@
+{
+  "dataset_meta": {
+    "n_observations": 38,
+    "n_subjects": 18,
+    "segmentation": "automaticsegm",
+    "modalities": [
+      "T1",
+      "T2",
+      "T1GD",
+      "FLAIR"
+    ],
+    "regions": [
+      "ET",
+      "NC",
+      "ED"
+    ],
+    "n_features_total": 1728,
+    "overall_feature_nan_fraction": 0.0175,
+    "cluster_distribution": {
+      "1": 5,
+      "2": 14,
+      "3": 13,
+      "4": 6
+    },
+    "subjects_with_conflicting_cluster": 14,
+    "conflicting_subject_ids": [
+      "UPENN-GBM-00128_11",
+      "UPENN-GBM-00133_11",
+      "UPENN-GBM-00140_11",
+      "UPENN-GBM-00142_11",
+      "UPENN-GBM-00145_11",
+      "UPENN-GBM-00148_11",
+      "UPENN-GBM-00150_11",
+      "UPENN-GBM-00151_11",
+      "UPENN-GBM-00314_11",
+      "UPENN-GBM-00459_11",
+      "UPENN-GBM-00460_11",
+      "UPENN-GBM-00493_11",
+      "UPENN-GBM-00499_11",
+      "UPENN-GBM-00505_11"
+    ],
+    "subjects_fully_missing_mri": []
+  },
+  "regions": [
+    "ET",
+    "NC",
+    "ED"
+  ],
+  "k_features": 15,
+  "primary_model": "logreg_l2",
+  "primary_metric": "balanced_accuracy",
+  "permutation": [
+    {
+      "metric": "balanced_accuracy",
+      "model": "logreg_l2",
+      "observed": 0.34358974358974365,
+      "n_perm": 1000,
+      "perm_p_value": 0.1258741258741259,
+      "null_mean": 0.24175897435897434,
+      "null_p95": 0.3958562271062271,
+      "region": "ET"
+    },
+    {
+      "metric": "balanced_accuracy",
+      "model": "logreg_l2",
+      "observed": 0.12417582417582418,
+      "n_perm": 1000,
+      "perm_p_value": 0.9090909090909091,
+      "null_mean": 0.24115567765567766,
+      "null_p95": 0.4097435897435897,
+      "region": "NC"
+    },
+    {
+      "metric": "balanced_accuracy",
+      "model": "logreg_l2",
+      "observed": 0.26382783882783883,
+      "n_perm": 1000,
+      "perm_p_value": 0.3386613386613387,
+      "null_mean": 0.23631373626373625,
+      "null_p95": 0.3961630036630036,
+      "region": "ED"
+    }
+  ],
+  "primary_ci": [
+    {
+      "metric": "balanced_accuracy",
+      "level": "observation",
+      "point": 0.34358974358974365,
+      "ci": [
+        0.190203373015873,
+        0.5138914884135473
+      ],
+      "n_boot_valid": 2000,
+      "region": "ET"
+    },
+    {
+      "metric": "balanced_accuracy",
+      "level": "patient",
+      "point": 0.41111111111111115,
+      "ci": [
+        0.1587012987012987,
+        0.7172186147186144
+      ],
+      "n_boot_valid": 2000,
+      "region": "ET"
+    },
+    {
+      "metric": "balanced_accuracy",
+      "level": "observation",
+      "point": 0.12417582417582418,
+      "ci": [
+        0.03124713827838828,
+        0.25
+      ],
+      "n_boot_valid": 2000,
+      "region": "NC"
+    },
+    {
+      "metric": "balanced_accuracy",
+      "level": "patient",
+      "point": 0.13333333333333333,
+      "ci": [
+        0.0,
+        0.30955086580086566
+      ],
+      "n_boot_valid": 2000,
+      "region": "NC"
+    },
+    {
+      "metric": "balanced_accuracy",
+      "level": "observation",
+      "point": 0.26382783882783883,
+      "ci": [
+        0.13125,
+        0.41188112745098027
+      ],
+      "n_boot_valid": 2000,
+      "region": "ED"
+    },
+    {
+      "metric": "balanced_accuracy",
+      "level": "patient",
+      "point": 0.24444444444444446,
+      "ci": [
+        0.03333333333333333,
+        0.5192803030303028
+      ],
+      "n_boot_valid": 2000,
+      "region": "ED"
+    }
+  ],
+  "confusions": {
+    "ET:majority": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          4,
+          0
+        ],
+        [
+          0,
+          13,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0
+        ]
+      ]
+    },
+    "ET:stratified": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          10
+        ],
+        [
+          0,
+          1,
+          4,
+          1
+        ]
+      ]
+    },
+    "ET:logreg_l2": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          7,
+          3,
+          3
+        ],
+        [
+          7,
+          0,
+          4,
+          2
+        ],
+        [
+          1,
+          3,
+          1,
+          1
+        ]
+      ]
+    },
+    "ET:linear_svc_calibrated": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          0,
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          9,
+          5,
+          0
+        ],
+        [
+          0,
+          6,
+          7,
+          0
+        ],
+        [
+          0,
+          3,
+          3,
+          0
+        ]
+      ]
+    },
+    "ET:random_forest": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          0,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          9,
+          4,
+          1
+        ],
+        [
+          3,
+          2,
+          7,
+          1
+        ],
+        [
+          0,
+          3,
+          3,
+          0
+        ]
+      ]
+    },
+    "NC:majority": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          4,
+          0
+        ],
+        [
+          0,
+          13,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0
+        ]
+      ]
+    },
+    "NC:stratified": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          10
+        ],
+        [
+          0,
+          1,
+          4,
+          1
+        ]
+      ]
+    },
+    "NC:logreg_l2": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          1,
+          0,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          6,
+          4
+        ],
+        [
+          4,
+          0,
+          2,
+          7
+        ],
+        [
+          2,
+          2,
+          2,
+          0
+        ]
+      ]
+    },
+    "NC:linear_svc_calibrated": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          6,
+          5,
+          1
+        ],
+        [
+          0,
+          7,
+          5,
+          1
+        ],
+        [
+          0,
+          1,
+          5,
+          0
+        ]
+      ]
+    },
+    "NC:random_forest": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          0,
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          8,
+          0
+        ],
+        [
+          1,
+          3,
+          8,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ]
+    },
+    "ED:majority": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          4,
+          0
+        ],
+        [
+          0,
+          13,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0
+        ]
+      ]
+    },
+    "ED:stratified": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          10
+        ],
+        [
+          0,
+          1,
+          4,
+          1
+        ]
+      ]
+    },
+    "ED:logreg_l2": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          6,
+          3
+        ],
+        [
+          1,
+          6,
+          4,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          2
+        ]
+      ]
+    },
+    "ED:linear_svc_calibrated": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          1,
+          7,
+          6,
+          0
+        ],
+        [
+          1,
+          10,
+          2,
+          0
+        ],
+        [
+          0,
+          4,
+          2,
+          0
+        ]
+      ]
+    },
+    "ED:random_forest": {
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observation": [
+        [
+          1,
+          1,
+          3,
+          0
+        ],
+        [
+          2,
+          5,
+          6,
+          1
+        ],
+        [
+          1,
+          8,
+          3,
+          1
+        ],
+        [
+          0,
+          5,
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "class_scheme_sensitivity": {
+    "ET": {
+      "4class": 0.34358974358974365,
+      "3class_merge_1_4": 0.6012321012321012,
+      "note": "3-class merge is exploratory/performance-driven, not biologically validated."
+    },
+    "NC": {
+      "4class": 0.12417582417582418,
+      "3class_merge_1_4": 0.29154179154179155,
+      "note": "3-class merge is exploratory/performance-driven, not biologically validated."
+    },
+    "ED": {
+      "4class": 0.26382783882783883,
+      "3class_merge_1_4": 0.2584082584082584,
+      "note": "3-class merge is exploratory/performance-driven, not biologically validated."
+    }
+  },
+  "inductive_target": {
+    "ET": {
+      "inductive_metric": 0.3019230769230769,
+      "historical_metric": 0.34358974358974365,
+      "feasible_folds_ge3_classes": 18,
+      "n_folds": 18
+    },
+    "NC": {
+      "inductive_metric": 0.30470085470085473,
+      "historical_metric": 0.12417582417582418,
+      "feasible_folds_ge3_classes": 18,
+      "n_folds": 18
+    },
+    "ED": {
+      "inductive_metric": 0.4566239316239316,
+      "historical_metric": 0.26382783882783883,
+      "feasible_folds_ge3_classes": 18,
+      "n_folds": 18
+    }
+  },
+  "legacy_cleaned_comparison": {
+    "ET": 0.34358974358974365,
+    "ED": 0.26382783882783883,
+    "note": "Legacy cleaned data lacks NC region entirely; ET+ED only."
+  }
+}

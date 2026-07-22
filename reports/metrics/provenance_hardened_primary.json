@@ -1,0 +1,38 @@
+{
+  "run_id": "hardened_primary-6ec33dd64bb3-1784754361",
+  "mode": "hardened_primary",
+  "config_hash": "6ec33dd64bb3",
+  "command": "-c",
+  "git_sha": "2b4e176db886c22f5e89cb0af71b443b664ea96c",
+  "git_dirty": true,
+  "packages": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0",
+    "matplotlib": "3.11.1",
+    "statsmodels": "0.14.6",
+    "yaml": "6.0.1"
+  },
+  "hardware": {
+    "platform": "Linux-6.18.5-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count": 4,
+    "max_rss_kb_self": 217136,
+    "total_ram_gb": 16.86,
+    "gpu": "none-detected"
+  },
+  "seeds": {
+    "python": 20240722,
+    "numpy": 20240722,
+    "sklearn": 20240722,
+    "bootstrap": 12345,
+    "permutation": 67890
+  },
+  "inputs": {},
+  "start_time": 1784754361.1554751,
+  "end_time": 1784762483.9214318,
+  "extra": {},
+  "duration_sec": 8122.766
+}

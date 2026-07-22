@@ -1,0 +1,43 @@
+{
+  "mode": "hardened_primary",
+  "stages_run": [
+    "cohort",
+    "clustering",
+    "associations",
+    "tissue",
+    "radiomics"
+  ],
+  "n_failures": 0,
+  "timings": [
+    {
+      "stage": "cohort",
+      "wall_sec": 0.6486,
+      "cpu_sec": 0.6485,
+      "peak_python_mem_mb": 6.736
+    },
+    {
+      "stage": "clustering",
+      "wall_sec": 85.0907,
+      "cpu_sec": 85.1516,
+      "peak_python_mem_mb": 10.258
+    },
+    {
+      "stage": "associations",
+      "wall_sec": 863.9523,
+      "cpu_sec": 863.8421,
+      "peak_python_mem_mb": 0.834
+    },
+    {
+      "stage": "tissue",
+      "wall_sec": 49.7366,
+      "cpu_sec": 49.7349,
+      "peak_python_mem_mb": 77.797
+    },
+    {
+      "stage": "radiomics",
+      "wall_sec": 7123.3098,
+      "cpu_sec": 23342.2119,
+      "peak_python_mem_mb": 14.646
+    }
+  ]
+}

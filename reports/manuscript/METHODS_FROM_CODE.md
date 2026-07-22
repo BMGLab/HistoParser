@@ -1,6 +1,6 @@
 # Methods (generated from the executed configuration)
 
-**Mode:** `smoke`  **Config hash:** `cd40606d91c2`
+**Mode:** `hardened_primary`  **Config hash:** `6ec33dd64bb3`
 
 ## Data flow
 WSIs (absent in this checkout; 10 pre-extracted patches/slide present) -> 72
@@ -28,7 +28,7 @@ groupings. Turkish spreadsheet booleans (DOGRU/YANLIS) are normalized.
 
 ## Radiomics prediction
 LeaveOneGroupOut (subject) nested CV. Within each training fold only: constant
-removal, median imputation, standardization, and top-10
+removal, median imputation, standardization, and top-15
 ANOVA feature selection, then the prespecified L2 multinomial logistic model
 (class-weighted). Out-of-fold predictions drive observation- and patient-level
 metrics; subject-cluster bootstrap CIs and a subject-aware label-permutation null

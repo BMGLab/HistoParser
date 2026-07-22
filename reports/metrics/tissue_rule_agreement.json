@@ -1,0 +1,9 @@
+{
+  "n_patches": 200,
+  "n_ok": 200,
+  "mean_legacy_tissue_fraction": 0.36460017204284667,
+  "mean_otsu_tissue_fraction": 0.49049795150756836,
+  "mean_dice_legacy_vs_otsu": 0.6823108020441485,
+  "mean_iou_legacy_vs_otsu": 0.5442903028117542,
+  "interpretation": "AGREEMENT only; no expert tissue annotation available for accuracy."
+}
